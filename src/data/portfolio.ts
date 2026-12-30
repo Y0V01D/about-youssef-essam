@@ -78,6 +78,8 @@ export function isContent(v: unknown): v is Content {
   );
 }
 
+export const firstName = (name: string) => name.trim().split(/\s+/)[0];
+
 /** What must be fixed before saving, in words for the dashboard. */
 export function problems({ profile, projects, skills }: Content): string[] {
   return [

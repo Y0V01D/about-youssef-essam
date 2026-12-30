@@ -1,7 +1,7 @@
 import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { places, useContent, type PlaceId } from "../data/portfolio";
+import { firstName, places, useContent, type PlaceId } from "../data/portfolio";
 import { px, tile } from "./art";
 import { SIZE, type Item, type Layout } from "./layout";
 import Prop from "./Prop";
@@ -164,6 +164,7 @@ export function Board({ onOpen, className, style }: { onOpen: (t: Target) => voi
 type Props = { onOpen: (t: Target) => void; paused: boolean; away: boolean; time: Time; onTime: () => void };
 
 export default function Room({ onOpen, paused, away, time, onTime }: Props) {
+  const { profile } = useContent();
   const room = useLayout();
   const reduced = useReducedMotion();
   const x = useMotionValue(room.start);
@@ -259,7 +260,7 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
   });
 
   return (
-    <section id="home" aria-label="Youssef's workspace" className="bg-deep" style={{ "--s": `${room.scale}px` } as CSSProperties}>
+    <section id="home" aria-label={`${firstName(profile.name)}'s workspace`} className="bg-deep" style={{ "--s": `${room.scale}px` } as CSSProperties}>
       {!room.board && (
         <div className="tile px-5 pb-8 pt-7" style={tile("wall-panel", 48, 48)}>
           <Board onOpen={go} className="mx-auto max-w-[560px] p-6" />

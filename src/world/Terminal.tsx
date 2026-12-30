@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { firstName, useContent } from "../data/portfolio";
 import { runCommand, type Line } from "./commands";
 
-const WELCOME: Line[] = [{ text: "YOUSSEF-OS 1.0" }, { text: "Type help and press Enter." }];
-
 export default function Terminal() {
-  const [log, setLog] = useState<Line[]>(WELCOME);
+  const { profile } = useContent();
+  const [log, setLog] = useState<Line[]>([{ text: `${firstName(profile.name).toUpperCase()}-OS 1.0` }, { text: "Type help and press Enter." }]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [cursor, setCursor] = useState(0);

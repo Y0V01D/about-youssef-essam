@@ -1,4 +1,4 @@
-import { useContent } from "../data/portfolio";
+import { firstName, useContent } from "../data/portfolio";
 import { tile } from "../world/art";
 import Prop from "../world/Prop";
 import Sprite from "../world/Sprite";
@@ -20,7 +20,7 @@ export default function About() {
         <div className="flex items-end gap-6">
           <div
             role="img"
-            aria-label="Pixel art character of Youssef in a pink hoodie"
+            aria-label={`Pixel art character of ${firstName(profile.name)} in a pink hoodie`}
             className="tile pixel-box shrink-0 px-6 pt-4"
             style={tile("wall-slats", 32, 32)}
           >

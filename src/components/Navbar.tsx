@@ -2,11 +2,12 @@ import Sprite from "../world/Sprite";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { HiBars2, HiXMark } from "react-icons/hi2";
-import { places } from "../data/portfolio";
+import { firstName, places, useContent } from "../data/portfolio";
 
 const sections = [{ id: "home", label: "Home" }, ...places];
 
 export default function Navbar({ active, onTerminal }: { active: string; onTerminal: () => void }) {
+  const { profile } = useContent();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -32,9 +33,9 @@ export default function Navbar({ active, onTerminal }: { active: string; onTermi
   return (
     <header className="sticky top-0 z-50 border-b-[3px] border-ink bg-night text-snow shadow-[inset_0_3px_var(--color-pink)]">
       <nav aria-label="Main" className="mx-auto flex h-[61px] max-w-[1440px] items-center px-5 sm:px-8 justify-between">
-        <a href="#home" className="flex min-h-11 items-center gap-3 font-pixel text-2xl [--s:2px]">
+        <a href="#home" className="flex min-h-11 min-w-0 items-center gap-3 font-pixel text-2xl [--s:2px]">
           <Sprite name="logo-mark" w={16} h={26} />
-          YOUSSEF
+          <span className="max-w-[14ch] truncate uppercase">{firstName(profile.name)}</span>
         </a>
 
         <ul className="hidden h-full gap-6 lg:flex xl:gap-8">
