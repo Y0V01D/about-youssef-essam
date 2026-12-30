@@ -14,7 +14,7 @@ GR0, GR1, GR2, GR3 = "#12262c", "#1d403d", "#2d6650", "#4a9164"
 SG1, SG2, SG3 = "#3b6f70", "#58b59a", "#a9ecc9"
 OR1, OR2, OR3 = "#a02a58", "#ec4d86", "#ff9fbd"
 BL0, BL1, BL2, BL3, BL4 = "#1e2852", "#34509a", "#4d8fe0", "#7ccdf2", "#d2f1fb"
-SK1, SK2 = "#a8674a", "#d1936c"
+SK1, SK2 = "#d6a48c", "#f6d5be"
 WALL, YEL = "#2b2850", "#ffd97a"
 HAIR1, HAIR2 = "#24161f", "#46303b"
 STEEL1, STEEL2, STEEL3 = "#3a3a52", "#6d6f8c", "#a9adc4"
@@ -1004,7 +1004,7 @@ def hero_front(blink=False, dy=0, wave=0):
         a.r(8, 9 + y, 2, 1, SK1).r(14, 9 + y, 2, 1, SK1)
     else:
         a.r(8, 8 + y, 2, 2, INK).r(14, 8 + y, 2, 2, INK).r(8, 8 + y, 1, 1, CREAM).r(14, 8 + y, 1, 1, CREAM)
-    a.r(11, 10 + y, 2, 1, SK1).r(10, 12 + y, 4, 1, "#8d4f30")
+    a.r(11, 10 + y, 2, 1, SK1).r(10, 12 + y, 4, 1, "#b8705f")
     return a.outline()
 
 
@@ -1023,7 +1023,7 @@ def hero_side(step):
     a.r(11 - fx * 0.9, 26 + dy, 3, 2, SK2)
     a.r(8, 5 + dy, 10, 9, SK2).r(9, 14 + dy, 7, 1, SK1).r(18, 9 + dy, 1, 2, SK2)
     a.r(7, 1 + dy, 11, 4, HAIR1).r(6, 3 + dy, 5, 7, HAIR1).r(8, 1 + dy, 7, 1, HAIR2).r(11, 5 + dy, 6, 1, HAIR1).r(10, 8 + dy, 2, 3, SK1)
-    a.r(15, 7 + dy, 2, 1, HAIR1).r(15, 8 + dy, 2, 2, INK).r(16, 8 + dy, 1, 1, CREAM).r(15, 12 + dy, 3, 1, "#8d4f30")
+    a.r(15, 7 + dy, 2, 1, HAIR1).r(15, 8 + dy, 2, 2, INK).r(16, 8 + dy, 1, 1, CREAM).r(15, 12 + dy, 3, 1, "#b8705f")
     return a.outline()
 
 
