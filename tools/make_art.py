@@ -985,6 +985,12 @@ def garden():
 
 
 # ---------- living things ----------
+def curls(a, *at):
+    """A few loose curls, each a small lit hook. They follow no grid, or they read as bricks."""
+    for n, (x, y) in enumerate(at):
+        a.r(x, y, 2, 1, HAIR2).r(x + n % 2, y + 1, 1, 1, HAIR2)
+
+
 def hero_front(blink=False, dy=0, wave=0):
     a = Art(24, 42)
     # legs and boots stay planted, the upper body breathes
@@ -998,7 +1004,8 @@ def hero_front(blink=False, dy=0, wave=0):
     else:
         a.r(18, 17 + y, 2, 8, OR1).r(18, 25 + y, 2, 2, SK1)
     a.r(6, 5 + y, 12, 9, SK2).r(7, 14 + y, 10, 1, SK1).r(5, 8 + y, 1, 3, SK1).r(18, 8 + y, 1, 3, SK1).r(16, 6 + y, 2, 8, SK1)
-    a.r(6, 1 + y, 12, 4, HAIR1).r(5, 3 + y, 2, 5, HAIR1).r(17, 3 + y, 2, 5, HAIR1).r(7, 1 + y, 7, 1, HAIR2).r(7, 5 + y, 3, 1, HAIR1).r(13, 5 + y, 4, 1, HAIR1)
+    a.r(6, 1 + y, 12, 4, HAIR1).r(5, 3 + y, 2, 5, HAIR1).r(17, 3 + y, 2, 5, HAIR1).r(7, 5 + y, 3, 1, HAIR1).r(12, 5 + y, 1, 1, HAIR1).r(14, 5 + y, 3, 1, HAIR1)
+    curls(a, (8, 1 + y), (12, 2 + y), (15, 1 + y), (6, 3 + y), (9, 4 + y), (15, 4 + y))
     a.r(8, 7 + y, 2, 1, HAIR1).r(14, 7 + y, 2, 1, HAIR1)
     if blink:
         a.r(8, 9 + y, 2, 1, SK1).r(14, 9 + y, 2, 1, SK1)
@@ -1022,7 +1029,8 @@ def hero_side(step):
         a.r(11 - fx * j / 10, 17 + dy + j, 3, 1, OR1)
     a.r(11 - fx * 0.9, 26 + dy, 3, 2, SK2)
     a.r(8, 5 + dy, 10, 9, SK2).r(9, 14 + dy, 7, 1, SK1).r(18, 9 + dy, 1, 2, SK2)
-    a.r(7, 1 + dy, 11, 4, HAIR1).r(6, 3 + dy, 5, 7, HAIR1).r(8, 1 + dy, 7, 1, HAIR2).r(11, 5 + dy, 6, 1, HAIR1).r(10, 8 + dy, 2, 3, SK1)
+    a.r(7, 1 + dy, 11, 4, HAIR1).r(6, 3 + dy, 5, 7, HAIR1).r(11, 5 + dy, 3, 1, HAIR1).r(15, 5 + dy, 2, 1, HAIR1).r(10, 8 + dy, 2, 3, SK1)
+    curls(a, (9, 1 + dy), (13, 2 + dy), (15, 4 + dy), (7, 4 + dy), (10, 4 + dy), (7, 7 + dy))
     a.r(15, 7 + dy, 2, 1, HAIR1).r(15, 8 + dy, 2, 2, INK).r(16, 8 + dy, 1, 1, CREAM).r(15, 12 + dy, 3, 1, "#b8705f")
     return a.outline()
 
@@ -1034,7 +1042,8 @@ def hero_climb(frame):
     a.r(6, 35 + k, 5, 3, HAIR2).r(13, 35 - k, 5, 3, HAIR2)
     a.r(6, 16, 12, 13, OR2).r(16, 17, 2, 12, OR1).r(6, 27, 12, 2, OR1).r(8, 14, 8, 5, OR1)
     a.r(4, 11 + k, 2, 9, OR2).r(4, 9 + k, 2, 2, SK2).r(18, 11 - k, 2, 9, OR1).r(18, 9 - k, 2, 2, SK2)
-    a.r(6, 1, 12, 12, HAIR1).r(5, 3, 14, 8, HAIR1).r(7, 1, 7, 1, HAIR2).r(8, 13, 8, 1, SK1).r(9, 4, 3, 1, HAIR2)
+    a.r(6, 1, 12, 12, HAIR1).r(5, 3, 14, 8, HAIR1).r(8, 13, 8, 1, SK1)
+    curls(a, (8, 1), (13, 2), (6, 5), (10, 5), (16, 5), (13, 8), (8, 9))
     return a.outline()
 
 
