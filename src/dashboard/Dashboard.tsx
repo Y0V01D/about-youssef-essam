@@ -6,7 +6,7 @@ import Projects from "../content/Projects";
 import Skills from "../content/Skills";
 import { problems, setContent, useContent, type Content, type Project } from "../data/portfolio";
 import { Board } from "../world/Room";
-import { Field, Lines, Pictures, Rows } from "./fields";
+import { Field, Lines, Pictures, Resume, Rows } from "./fields";
 import { canEdit, checkServer, downloadContent, getPublished, hosted, keepDraft, publishContent, signIn } from "./host";
 
 const blankProject: Project = { name: "", description: "", technologies: [], contributions: [], status: "", images: [], stat: "", statLabel: "" };
@@ -121,6 +121,7 @@ function Editor({ canSave, notice }: { canSave: boolean; notice: string }) {
         <Field label="Email" value={p.email} onChange={(email) => profile({ email })} />
         <Field label="GitHub link" value={p.github} onChange={(github) => profile({ github })} />
         <Field label="LinkedIn link" value={p.linkedin} onChange={(linkedin) => profile({ linkedin })} />
+        <Resume value={p.resume} onChange={(resume) => profile({ resume })} />
       </>
     ),
     projects: (

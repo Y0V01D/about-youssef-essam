@@ -38,4 +38,7 @@ test("the dashboard refuses broken content", async () => {
   assert.ok(!isContent({ ...good, skills: [{ name: "x" }] }));
   assert.ok(!isContent({ ...good, projects: [null] }));
   assert.equal(problems({ ...good, profile: { ...good.profile, github: "javascript:alert(1)" } }).length, 1);
+  assert.ok(isContent({ ...good, profile: { ...good.profile, resume: "data:application/pdf;base64,JVBERi0=" } }));
+  assert.ok(!isContent({ ...good, profile: { ...good.profile, resume: 1 } }));
+  assert.equal(problems({ ...good, profile: { ...good.profile, resume: "data:text/html,x" } }).length, 1);
 });

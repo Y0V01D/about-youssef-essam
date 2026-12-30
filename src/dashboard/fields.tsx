@@ -1,4 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
+import ResumeLink from "../components/ResumeLink";
+import { PDF } from "../data/portfolio";
 
 const box = "block w-full border-[3px] border-line bg-deep px-3 py-2 text-[17px] text-snow focus-visible:outline-offset-0";
 
@@ -184,6 +186,56 @@ export function Pictures({ label, value, onChange }: { label: string; value: str
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+const MAX_PDF = 2_000_000; // Vercel takes 4.5 MB per save, and the PDF grows by a third in the content file.
+
+export function Resume({ value, onChange }: { value?: string; onChange: (v?: string) => void }) {
+  const id = useId();
+  const [error, setError] = useState("");
+  const pick = async (file: File) => {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") return setError("This file is not a PDF.");
+    if (bytes.length > MAX_PDF) return setError("This PDF is too large. Use one under 2 MB.");
+    let binary = "";
+    for (const b of bytes) binary += String.fromCharCode(b);
+    setError("");
+    onChange(PDF + btoa(binary));
+  };
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block font-bold">
+        Resume (PDF)
+      </label>
+      <input
+        id={id}
+        type="file"
+        accept="application/pdf"
+        className={box}
+        aria-describedby={`${id}-hint`}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) pick(file).catch(() => setError("This file could not be read. Try again."));
+          e.target.value = "";
+        }}
+      />
+      <p id={`${id}-hint`} className="mt-1 text-[15px] text-mute">
+        {value ? `Your uploaded PDF is in use, ${Math.ceil(((value.length - PDF.length) * 0.75) / 1000)} KB.` : "The PDF that came with the site is in use."} Pick a file to
+        replace it.
+      </p>
+      <p role="alert" className="font-bold text-pink">
+        {error}
+      </p>
+      <div className="mt-1 flex flex-wrap gap-1">
+        <ResumeLink>Check resume</ResumeLink>
+        {value && (
+          <button type="button" className="pbtn pbtn-plain pixel-box" onClick={() => onChange(undefined)}>
+            Use the first PDF
+          </button>
+        )}
+      </div>
     </div>
   );
 }

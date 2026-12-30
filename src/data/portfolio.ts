@@ -16,7 +16,11 @@ export type Project = {
 };
 export type Work = { text: string; current?: boolean };
 export type Content = {
-  profile: Record<"name" | "title" | "location" | "email" | "github" | "linkedin" | "intro" | "experience", string> & { focus: string[] };
+  profile: Record<"name" | "title" | "location" | "email" | "github" | "linkedin" | "intro" | "experience", string> & {
+    focus: string[];
+    /** A PDF as a data URL, put here by the dashboard. Without it, visitors get public/youssef-essam-resume.pdf. */
+    resume?: string;
+  };
   projects: Project[];
   about: string[];
   experience: { company: string; position: string; duration: string; work: Work[] };
@@ -34,6 +38,8 @@ export const places = [
 ] as const;
 
 export type PlaceId = (typeof places)[number]["id"];
+
+export const PDF = "data:application/pdf;base64,";
 
 let content: Content = initial;
 const listeners = new Set<() => void>();
@@ -65,6 +71,7 @@ export function isContent(v: unknown): v is Content {
     [c.profile.name, c.profile.title, c.profile.location, c.profile.email, c.profile.github, c.profile.linkedin, c.profile.intro].every(text) &&
     text(c.profile.experience) &&
     texts(c.profile.focus) &&
+    (c.profile.resume === undefined || text(c.profile.resume)) &&
     list(
       c.projects,
       (p: Project) => [p.name, p.description, p.status, p.stat, p.statLabel].every(text) && [p.technologies, p.contributions, p.images].every(texts),
@@ -87,6 +94,7 @@ export function problems({ profile, projects, skills }: Content): string[] {
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email) && "The email address is not complete.",
     !/^https:\/\/\S+\.\S+/.test(profile.github) && "The GitHub link must start with https://",
     !/^https:\/\/\S+\.\S+/.test(profile.linkedin) && "The LinkedIn link must start with https://",
+    !!profile.resume && !profile.resume.startsWith(PDF) && "The resume is not a PDF.",
     projects.some((p) => !p.name.trim()) && "A project has no name.",
     projects.some((p) => p.images.some((src) => !src.startsWith("data:image/"))) && "A project has a picture that is not an image.",
     skills.some((s) => !s.name.trim()) && "A skill group has no name.",

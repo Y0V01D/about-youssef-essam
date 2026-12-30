@@ -1,4 +1,4 @@
-import { getContent, isContent, setContent, type Content } from "../data/portfolio";
+import { getContent, isContent, PDF, setContent, type Content } from "../data/portfolio";
 
 /** The part of the claude.ai artifact runtime this site uses. It is missing on Vercel and in local development. */
 type Host = {
@@ -148,17 +148,29 @@ export async function downloadContent(content: Content): Promise<string | undefi
     }
     return;
   }
-  const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
-  Object.assign(document.createElement("a"), { href: url, download: FILE }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveFile(new Blob([data], { type: "application/json" }), FILE);
 }
 
-/** claude.ai blocks plain download links, so there the file goes through its own save prompt. */
-export async function downloadResume() {
+/** Gives the visitor the resume from the dashboard, or the one in public/. Returns an error message, or nothing when it worked. */
+export async function downloadResume(resume?: string): Promise<string | undefined> {
   try {
-    const file = await fetch(RESUME);
-    if (file.ok) await (await host?.use("downloads"))?.save({ filename: RESUME, data: await file.blob() });
+    let data: Blob;
+    if (resume) data = new Blob([Uint8Array.from(atob(resume.slice(PDF.length)), (c) => c.charCodeAt(0))], { type: "application/pdf" });
+    else {
+      const file = await fetch(RESUME);
+      if (!file.ok) throw new Error(String(file.status));
+      data = await file.blob();
+    }
+    // claude.ai blocks plain downloads, so there the file goes through its own save prompt.
+    if (host) await (await host.use("downloads"))?.save({ filename: RESUME, data });
+    else saveFile(data, RESUME);
   } catch {
-    // The visitor said no, or this view cannot save files.
+    return "The download did not go through.";
   }
+}
+
+function saveFile(data: Blob, filename: string) {
+  const url = URL.createObjectURL(data);
+  Object.assign(document.createElement("a"), { href: url, download: filename }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
