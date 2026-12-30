@@ -1,73 +1,37 @@
-# React + TypeScript + Vite
+# Youssef Essam, portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive pixel art apartment. React, TypeScript, Vite, Tailwind CSS 4 and Framer Motion.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm install
+npm run dev      # local server
+npm test         # room layout and terminal commands
+npm run lint
+npm run build    # type check and production build in dist/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- `src/data/portfolio.ts`: all text, links, projects and skills. The page, the panels and the terminal read from it.
+- `src/world`: the room, the walking character, floors, panels and terminal
+- `src/content`: the five sections, shown both on the page and in the panels
+- `src/assets/pixel`: the sprites, 1:1 PNGs that open in Aseprite
+- `tools/make_art.py`: draws every sprite from one palette (`python3 tools/make_art.py`, needs Pillow). Running it replaces hand edits.
+- `tools/logo-source.png`: the original logo, which the script traces for the wall sign and the menu
+- `src/components/TechLogo.tsx`: maps a skill name to its logo from React Icons
+- `public/og.png`: link preview. Its URL in `index.html` is absolute, so update it if the domain changes.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Edit the content
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+All text, links, skills, projects and screenshots are in `src/data/content.json`.
+
+- **With the dashboard:** open the site with `#dashboard` at the end of the address. It checks the fields and shows a preview.
+- **On claude.ai:** Save publishes `content.json` beside the page for every visitor. Only an editor of the page can save.
+- **On Vercel:** open `https://<your site>/#dashboard` and sign in with the edit password. Save commits `src/data/content.json` to GitHub, and Vercel rebuilds the site in about a minute.
+- **Locally:** there is no server, so Save is hidden. Press Download and put the file in `src/data/`.
+
+### Turn on Save on Vercel (once)
+
+1. On GitHub: Settings > Developer settings > Fine-grained tokens > Generate new token. Choose only this repository, and give Contents "Read and write". Nothing else.
+2. In the Vercel project: Settings > Environment Variables. Add `GITHUB_TOKEN` (the token) and `EDIT_PASSWORD` (12 characters or more, not used anywhere else).
+3. Redeploy.
+
+The token never reaches the browser. When it expires, make a new one and replace it in step 2. Every save is a commit, so GitHub keeps the full history.

@@ -1,0 +1,157 @@
+{
+  "profile": {
+    "name": "Youssef Essam",
+    "title": "Flutter Developer",
+    "location": "Cairo, Egypt",
+    "email": "youssefessam.work@gmail.com",
+    "github": "https://github.com/Y0V01D",
+    "linkedin": "https://www.linkedin.com/in/youssef-essam-flutter/",
+    "intro": "I'm a Flutter Developer focused on building reliable, scalable, and user-friendly mobile applications.",
+    "experience": "3+ years",
+    "focus": [
+      "Flutter",
+      "Dart",
+      "BLoC",
+      "Clean Architecture",
+      "REST APIs",
+      "Firebase",
+      "Production apps"
+    ]
+  },
+  "projects": [
+    {
+      "art": "mwsla",
+      "name": "Mwsla",
+      "description": "Egyptian fixed-route bus and shuttle booking application.",
+      "technologies": [
+        "Flutter",
+        "BLoC",
+        "REST APIs",
+        "Dio",
+        "Google Maps"
+      ],
+      "contributions": [
+        "Developed and shipped the application.",
+        "Integrated REST APIs using Dio.",
+        "Integrated Google Maps.",
+        "Reached 10,000+ historical downloads."
+      ],
+      "status": "No longer in service, and not available on app stores.",
+      "images": [],
+      "stat": "10,000+",
+      "statLabel": "historical downloads"
+    },
+    {
+      "art": "xam",
+      "name": "XAM",
+      "description": "Document management application for passports, licenses, visas, warranties, and expiration tracking.",
+      "technologies": [
+        "Flutter",
+        "GetX",
+        "BLoC",
+        "Dio",
+        "Firebase Cloud Messaging"
+      ],
+      "contributions": [
+        "Maintained the existing GetX application.",
+        "Contributed to rewriting it using BLoC.",
+        "Currently managing ongoing development and maintenance.",
+        "Integrated REST APIs.",
+        "Implemented document expiration notifications."
+      ],
+      "status": "I joined XAM as an existing product, and maintain it today.",
+      "images": [],
+      "stat": "",
+      "statLabel": ""
+    }
+  ],
+  "about": [
+    "I'm a Flutter Developer with professional experience building and maintaining mobile applications.",
+    "I've worked on real-world products, from developing applications from scratch to maintaining existing codebases and improving their architecture.",
+    "My main focus is writing maintainable code, building reliable application architectures, integrating APIs, and delivering smooth user experiences."
+  ],
+  "experience": {
+    "company": "BytesWay LLC",
+    "position": "Flutter Developer",
+    "duration": "2024 – Present",
+    "work": [
+      {
+        "text": "Maintained XAM's existing GetX application."
+      },
+      {
+        "text": "Contributed to migrating XAM to BLoC."
+      },
+      {
+        "text": "Developed and shipped Mwsla."
+      },
+      {
+        "text": "Currently managing XAM's ongoing development and maintenance.",
+        "current": true
+      },
+      {
+        "text": "Integrated REST APIs using Dio."
+      },
+      {
+        "text": "Implemented Firebase Cloud Messaging."
+      },
+      {
+        "text": "Worked on production releases and maintenance."
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "Mobile",
+      "items": [
+        "Flutter",
+        "Dart",
+        "BLoC",
+        "Cubit",
+        "GetX"
+      ]
+    },
+    {
+      "name": "Architecture",
+      "items": [
+        "Clean Architecture",
+        "GetIt",
+        "Dependency Injection"
+      ]
+    },
+    {
+      "name": "Backend",
+      "items": [
+        "REST APIs",
+        "Dio",
+        "Firebase",
+        "Firebase Cloud Messaging",
+        "Google Maps"
+      ]
+    },
+    {
+      "name": "Navigation",
+      "items": [
+        "GoRouter",
+        "Easy Localization"
+      ]
+    },
+    {
+      "name": "Tools",
+      "items": [
+        "Git",
+        "GitHub",
+        "Android Studio",
+        "VS Code",
+        "Flutter DevTools",
+        "Codemagic",
+        "Google Play Console",
+        "react",
+        "python"
+      ]
+    }
+  ],
+  "contact": {
+    "heading": "Leave a letter in the mailbox",
+    "text": "Write to me about a project, a role, or anything Flutter. I live in Cairo, Egypt."
+  }
+}
