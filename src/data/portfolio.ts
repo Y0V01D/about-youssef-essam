@@ -2,14 +2,14 @@ import { useSyncExternalStore } from "react";
 import initial from "./content.json" with { type: "json" };
 
 export type Project = {
-  /** Which pixel drawing and icon to show. Projects added in the dashboard have none. */
+  /** Which app icon to show. Projects without one show their first letter. */
   art?: string;
   name: string;
   description: string;
   technologies: string[];
   contributions: string[];
   status: string;
-  /** Screenshots as data URLs. They replace the drawing. */
+  /** Screenshots as data URLs. */
   images: string[];
   stat: string;
   statLabel: string;
@@ -23,17 +23,6 @@ export type Content = {
   skills: { name: string; items: string[] }[];
   contact: { heading: string; text: string };
 };
-
-/** The five places in the apartment. `object` is what stands for the section in the room. The page and the menu follow this order. */
-export const places = [
-  { id: "projects", label: "Projects", object: "Computer" },
-  { id: "about", label: "About", object: "Bookshelf" },
-  { id: "experience", label: "Experience", object: "Workspace" },
-  { id: "skills", label: "Skills", object: "Toolbox" },
-  { id: "contact", label: "Contact", object: "Mailbox" },
-] as const;
-
-export type PlaceId = (typeof places)[number]["id"];
 
 let content: Content = initial;
 const listeners = new Set<() => void>();

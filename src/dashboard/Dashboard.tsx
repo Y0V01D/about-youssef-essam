@@ -1,24 +1,20 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import About from "../content/About";
-import Contact from "../content/Contact";
-import Experience from "../content/Experience";
-import Projects from "../content/Projects";
-import Skills from "../content/Skills";
+import { useEffect, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import Phone from "../app/Phone";
+import { parse, type Route, type Tab as Screen } from "../app/route";
 import { problems, setContent, useContent, type Content, type Project } from "../data/portfolio";
-import { Board } from "../world/Room";
 import { Field, Lines, Pictures, Rows } from "./fields";
 import { canEdit, checkServer, downloadContent, getPublished, hosted, keepDraft, publishContent, signIn } from "./host";
 
 const blankProject: Project = { name: "", description: "", technologies: [], contributions: [], status: "", images: [], stat: "", statLabel: "" };
 
 const tabs = {
-  profile: { label: "Profile", preview: <Board onOpen={() => {}} className="p-8" /> },
-  projects: { label: "Projects", preview: <Projects /> },
-  about: { label: "About", preview: <About /> },
-  experience: { label: "Experience", preview: <Experience /> },
-  skills: { label: "Skills", preview: <Skills /> },
-  contact: { label: "Contact", preview: <Contact /> },
-};
+  profile: { label: "Profile", screen: "home" },
+  projects: { label: "Projects", screen: "projects" },
+  about: { label: "About", screen: "home" },
+  experience: { label: "Experience", screen: "experience" },
+  skills: { label: "Skills", screen: "skills" },
+  contact: { label: "Contact", screen: "contact" },
+} satisfies Record<string, { label: string; screen: Screen }>;
 type Tab = keyof typeof tabs;
 
 function Login({ onDone }: { onDone: () => void }) {
@@ -32,16 +28,16 @@ function Login({ onDone }: { onDone: () => void }) {
     else onDone();
   };
   return (
-    <main className="grid min-h-dvh place-items-center bg-night p-4 text-snow">
-      <form onSubmit={submit} className="paper pixel-box grid w-full max-w-[420px] gap-4 p-7">
-        <h1 className="text-3xl text-cyan">Edit site</h1>
+    <main className="grid min-h-dvh place-items-center bg-white p-4 text-forest">
+      <form onSubmit={submit} className="card grid w-full max-w-[420px] gap-4 p-7">
+        <h1 className="text-3xl font-bold text-forest">Edit site</h1>
         <input type="text" name="username" autoComplete="username" defaultValue="editor" hidden />
         <Field label="Password" type="password" value={password} onChange={setPassword} />
         <div className="flex flex-wrap gap-2">
-          <button type="submit" className="pbtn pixel-box" disabled={!password || message === "Checking…"}>
+          <button type="submit" className="btn" disabled={!password || message === "Checking…"}>
             Sign in
           </button>
-          <a href="#home" className="pbtn pbtn-plain pixel-box">
+          <a href="#home" className="btn btn-plain">
             Back to site
           </a>
         </div>
@@ -59,7 +55,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!hosted) void checkServer().then(setServer);
   }, []);
-  if (server === "checking") return <p className="min-h-dvh bg-night p-8 text-snow">Loading…</p>;
+  if (server === "checking") return <p className="min-h-dvh bg-white p-8 text-forest">Loading…</p>;
   if (server === "login") return <Login onDone={() => setServer("open")} />;
   return <Editor canSave={server === "open"} notice={server === "open" || server === "none" ? "" : server} />;
 }
@@ -67,6 +63,7 @@ export default function Dashboard() {
 function Editor({ canSave, notice }: { canSave: boolean; notice: string }) {
   const content = useContent();
   const [tab, setTab] = useState<Tab>("profile");
+  const [route, setRoute] = useState<Route>({ tab: "home" });
   const [message, setMessage] = useState(notice);
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -111,6 +108,14 @@ function Editor({ canSave, notice }: { canSave: boolean; notice: string }) {
     setMessage("Edits discarded.");
   };
 
+  /** The preview is the real app, but its own links must not leave the dashboard. */
+  const browse = (e: MouseEvent) => {
+    const href = (e.target as Element).closest("a")?.getAttribute("href");
+    if (!href?.startsWith("#")) return;
+    e.preventDefault();
+    setRoute(parse(href));
+  };
+
   const p = content.profile;
   const forms: Record<Tab, ReactNode> = {
     profile: (
@@ -133,12 +138,8 @@ function Editor({ canSave, notice }: { canSave: boolean; notice: string }) {
             <Lines label="My contributions" value={x.contributions} onChange={(contributions) => set({ contributions })} />
             <Lines label="Built with" value={x.technologies} onChange={(technologies) => set({ technologies })} />
             <Field label="Status note" rows={2} value={x.status} onChange={(status) => set({ status })} />
-            {(x.images.length > 0 || x.art) && (
-              <>
-                <Field label="Number on the picture" hint="Leave empty for none." value={x.stat} onChange={(stat) => set({ stat })} />
-                {x.stat && <Field label="Text under the number" value={x.statLabel} onChange={(statLabel) => set({ statLabel })} />}
-              </>
-            )}
+            <Field label="Big number" hint="Leave empty for none." value={x.stat} onChange={(stat) => set({ stat })} />
+            {x.stat && <Field label="Text beside the number" value={x.statLabel} onChange={(statLabel) => set({ statLabel })} />}
           </>
         )}
       </Rows>
@@ -156,13 +157,13 @@ function Editor({ canSave, notice }: { canSave: boolean; notice: string }) {
         <Field label="Company" value={content.experience.company} onChange={(company) => job({ company })} />
         <Field label="Position" value={content.experience.position} onChange={(position) => job({ position })} />
         <Field label="Dates" value={content.experience.duration} onChange={(duration) => job({ duration })} />
-        <h3 className="text-2xl">What I did</h3>
+        <h3 className="text-2xl font-bold">What I did</h3>
         <Rows name="line" items={content.experience.work} onChange={(work) => job({ work })} title={(w) => w.text} blank={{ text: "" }}>
           {(w, set) => (
             <>
               <Field label="Text" rows={2} value={w.text} onChange={(text) => set({ text })} />
               <label className="flex min-h-11 items-center gap-3 font-bold">
-                <input type="checkbox" className="size-5 accent-pink" checked={!!w.current} onChange={(e) => set({ current: e.target.checked })} />
+                <input type="checkbox" className="size-5 accent-forest" checked={!!w.current} onChange={(e) => set({ current: e.target.checked })} />
                 In progress now
               </label>
             </>
@@ -184,7 +185,7 @@ function Editor({ canSave, notice }: { canSave: boolean; notice: string }) {
       <>
         <Field label="Heading" value={content.contact.heading} onChange={(heading) => update({ contact: { ...content.contact, heading } })} />
         <Field label="Text" rows={3} value={content.contact.text} onChange={(text) => update({ contact: { ...content.contact, text } })} />
-        <p className="text-mute">Email, GitHub and LinkedIn are in Profile.</p>
+        <p className="text-moss">Email, GitHub and LinkedIn are in Profile.</p>
       </>
     ),
   };
@@ -193,26 +194,26 @@ function Editor({ canSave, notice }: { canSave: boolean; notice: string }) {
     message || (wrong.length ? wrong.join(" ") : !owner ? "Only the owner of this page can save." : dirty ? "You have unsaved edits." : "No unsaved edits.");
 
   return (
-    <div className="min-h-dvh bg-night text-snow">
-      <header className="sticky top-0 z-10 border-b-[3px] border-line bg-night px-4 py-3 sm:px-6">
+    <div className="min-h-dvh bg-white text-forest">
+      <header className="sticky top-0 z-10 border-b border-edge bg-white px-4 py-3 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <h1 className="mr-auto text-3xl">Edit site</h1>
-          <a href="#home" className="pbtn pbtn-plain pixel-box">
+          <h1 className="mr-auto text-3xl font-bold">Edit site</h1>
+          <a href="#home" className="btn btn-plain">
             View site
           </a>
-          <button type="button" className="pbtn pbtn-plain pixel-box" onClick={download} disabled={wrong.length > 0}>
+          <button type="button" className="btn btn-plain" onClick={download} disabled={wrong.length > 0}>
             Download
           </button>
-          <button type="button" className="pbtn pbtn-plain pixel-box disabled:opacity-40" onClick={discard} disabled={!dirty || saving}>
+          <button type="button" className="btn btn-plain" onClick={discard} disabled={!dirty || saving}>
             {asking ? "Yes, discard" : "Discard"}
           </button>
           {canSave && (
-            <button type="button" className="pbtn pixel-box disabled:opacity-40" onClick={save} disabled={!dirty || saving || wrong.length > 0 || !owner}>
+            <button type="button" className="btn" onClick={save} disabled={!dirty || saving || wrong.length > 0 || !owner}>
               Save
             </button>
           )}
         </div>
-        <p role="status" className={`mt-1 ${wrong.length && !message ? "font-bold text-pink" : "text-mute"}`}>
+        <p role="status" className={`mt-1 ${wrong.length && !message ? "font-bold text-[#b3261e]" : "text-moss"}`}>
           {status}
         </p>
       </header>
@@ -223,21 +224,24 @@ function Editor({ canSave, notice }: { canSave: boolean; notice: string }) {
               key={id}
               type="button"
               aria-current={id === tab ? "page" : undefined}
-              onClick={() => setTab(id)}
-              className={`pbtn pixel-box px-4 lg:justify-start ${id === tab ? "" : "pbtn-plain"}`}
+              onClick={() => {
+                setTab(id);
+                setRoute({ tab: tabs[id].screen });
+              }}
+              className={`btn px-4 lg:justify-start ${id === tab ? "" : "btn-plain"}`}
             >
               {tabs[id].label}
             </button>
           ))}
         </nav>
         <main key={tab} className="grid max-w-[640px] content-start gap-5">
-          <h2 className="text-3xl text-cyan">{tabs[tab].label}</h2>
+          <h2 className="text-3xl font-bold text-forest">{tabs[tab].label}</h2>
           {forms[tab]}
         </main>
         <aside aria-label="Preview" className="hidden self-start xl:sticky xl:top-32 xl:block xl:max-h-[calc(100dvh-150px)] xl:overflow-y-auto">
-          <h2 className="mb-3 text-xl text-mute">Preview</h2>
-          <div inert className="p-3 [--s:3px] [zoom:0.52] min-[1440px]:[zoom:0.66] min-[1700px]:[zoom:0.85]">
-            {tabs[tab].preview}
+          <h2 className="mb-3 text-xl text-moss">Preview</h2>
+          <div onClickCapture={browse} className="grid justify-items-center rounded-[32px] bg-mint p-5">
+            <Phone route={route} className="device! h-[min(780px,calc(100dvh-230px))]!" />
           </div>
         </aside>
       </div>

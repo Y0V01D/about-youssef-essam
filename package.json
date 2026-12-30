@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test tools/world.test.ts tools/api.test.ts"
+    "test": "node --test tools/app.test.ts tools/api.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",

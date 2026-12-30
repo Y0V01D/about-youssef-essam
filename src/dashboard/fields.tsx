@@ -1,6 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 
-const box = "block w-full border-[3px] border-line bg-deep px-3 py-2 text-[17px] text-snow focus-visible:outline-offset-0";
+const box = "block w-full rounded-[14px] border-2 border-edge bg-white px-3.5 py-2 text-[17px] text-forest focus-visible:outline-offset-0";
 
 export function Field({
   type,
@@ -30,7 +30,7 @@ export function Field({
         <input {...shared} type={type} autoComplete={type && "current-password"} onChange={(e) => onChange(e.target.value)} />
       )}
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-[15px] text-mute">
+        <p id={`${id}-hint`} className="mt-1 text-[15px] text-moss">
           {hint}
         </p>
       )}
@@ -75,7 +75,7 @@ export function Lines({
   );
 }
 
-const small = "pbtn pbtn-plain pixel-box min-h-11 px-3 py-1 text-base disabled:opacity-40";
+const small = "btn btn-plain min-h-11 px-3 py-1 text-base";
 
 /** Repeating entries with add, remove and reorder. */
 export function Rows<T>({
@@ -103,8 +103,8 @@ export function Rows<T>({
       {items.map((item, i) => {
         const label = title(item) || `New ${name}`;
         return (
-          <fieldset key={i} className="grid min-w-0 gap-4 border-[3px] border-line p-4">
-            <legend className="max-w-full truncate px-2 font-pixel text-xl text-cyan">{label}</legend>
+          <fieldset key={i} className="grid min-w-0 gap-4 rounded-[24px] border-2 border-edge p-4">
+            <legend className="max-w-full truncate px-2 text-xl font-bold">{label}</legend>
             {children(item, (patch) => onChange(items.map((it, n) => (n === i ? { ...it, ...patch } : it))))}
             <div className="flex flex-wrap gap-1">
               <button type="button" className={small} disabled={i === 0} aria-label={`Move ${label} up`} onClick={() => move(i, i - 1)}>
@@ -168,15 +168,15 @@ export function Pictures({ label, value, onChange }: { label: string; value: str
           e.target.value = "";
         }}
       />
-      <p className="mt-1 text-[15px] text-mute">Real screenshots replace the pixel drawing. Two or three look best.</p>
-      <p role="alert" className="font-bold text-pink">
+      <p className="mt-1 text-[15px] text-moss">They show inside the project, in this order. Upright phone screenshots look best.</p>
+      <p role="alert" className="font-bold text-[#b3261e]">
         {error}
       </p>
       {value.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-3">
           {value.map((src, i) => (
             <li key={i} className="grid justify-items-center gap-1">
-              <img src={src} alt={`Screenshot ${i + 1}`} className="h-28 w-auto border-[3px] border-line" />
+              <img src={src} alt={`Screenshot ${i + 1}`} className="h-28 w-auto rounded-[12px] border border-edge" />
               <button type="button" className={small} aria-label={`Remove screenshot ${i + 1}`} onClick={() => onChange(value.filter((_, n) => n !== i))}>
                 Remove
               </button>

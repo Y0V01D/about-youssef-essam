@@ -1,298 +1,43 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect, useState } from "react";
-import Navbar from "./components/Navbar";
-import About from "./content/About";
-import Contact from "./content/Contact";
-import Experience from "./content/Experience";
-import Projects from "./content/Projects";
-import Skills from "./content/Skills";
+import qr from "./assets/qr.svg?inline";
+import Phone from "./app/Phone";
+import { direction, parse, type Route } from "./app/route";
 import { canEdit } from "./dashboard/host";
-import { places, useContent } from "./data/portfolio";
-import { useActiveSection } from "./hooks/useActiveSection";
-import { px, tile } from "./world/art";
-import Climber from "./world/Climber";
-import Floor from "./world/Floor";
-import HeroTravel, { type HeroPlace } from "./world/HeroTravel";
-import Panel from "./world/Panel";
-import Room, { type Target } from "./world/Room";
-import Prop from "./world/Prop";
-import Sprite from "./world/Sprite";
-import Terminal from "./world/Terminal";
-import { cairoTime, TIMES } from "./world/time";
-
-const ids = ["home", ...places.map((p) => p.id)];
-const content = { about: <About />, experience: <Experience />, projects: <Projects />, skills: <Skills />, contact: <Contact /> };
+import { useContent } from "./data/portfolio";
 
 export default function App() {
   const { profile } = useContent();
   const [editor, setEditor] = useState(false);
+  const [{ route, way }, setPlace] = useState<{ route: Route; way: number }>(() => ({ route: parse(location.hash), way: 0 }));
   useEffect(() => {
     void canEdit().then(setEditor);
   }, []);
-  const [open, setOpen] = useState<Target | null>(null);
-  const [time, setTime] = useState(cairoTime);
-  const active = useActiveSection(ids);
-  const [hero, setHero] = useState<HeroPlace>("home");
-  const close = () => setOpen(null);
+  useEffect(() => {
+    const change = () =>
+      setPlace((from) => {
+        const route = parse(location.hash);
+        return { route, way: direction(from.route, route) };
+      });
+    addEventListener("hashchange", change);
+    return () => removeEventListener("hashchange", change);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#main" className="fixed left-4 top-4 z-60 -translate-y-24 bg-pink px-4 py-2 font-bold text-ink focus:translate-y-0">
-        Skip to content
-      </a>
-      <Navbar active={active} onTerminal={() => setOpen("terminal")} />
-
-      <HeroTravel at={hero} onAt={setHero} />
-
-      <main id="main">
-        <Room
-          onOpen={setOpen}
-          paused={open !== null}
-          away={hero !== "home"}
-          time={time}
-          onTime={() => setTime(TIMES[(TIMES.indexOf(time) + 1) % TIMES.length])}
-        />
-
-        <div className="relative">
-          <Climber shown={hero === "ladder"} below={active === "contact"} />
-          <Floor
-            id="projects"
-            title="Projects"
-            wall="concrete"
-            tall={90}
-            beside={["flow", "neon"]}
-            deal={10}
-            corner="skateboard"
-            props={
-              <>
-                <div>
-                  <Sprite name="computer" w={56} h={40} frames={10} fps={2.5} style={{ marginLeft: px(14) }} />
-                  <Sprite name="desk" w={84} h={44} />
-                </div>
-                <Prop name="arcade" />
-                <Sprite name="plant" w={30} h={52} />
-                <Prop name="maker" />
-                <Prop name="easel" />
-                <Prop name="phones" />
-                <Prop name="robot" />
-                <Prop name="parcels" />
-                <Prop name="speaker" />
-                <Prop name="guitar" />
-                <Prop name="floorlamp" />
-              </>
-            }
-          >
-            <Projects />
-          </Floor>
-          <Floor
-            id="about"
-            title="About me"
-            wall="slats"
-            tall={118}
-            beside={["wall-art-19", "ledge-9"]}
-            deal={0}
-            corner="rucksack"
-            props={
-              <>
-                <Sprite name="bookshelf" w={48} h={118} frames={2} />
-                <Sprite name="cat-sleep" w={34} h={18} frames={2} fps={1} />
-                <Prop name="floorlamp" />
-                <Prop name="sofa" />
-                <Prop name="tv" />
-                <Prop name="armchair" />
-                <Prop name="monstera" />
-                <Prop name="records" />
-                <Prop name="guitar" />
-                <Prop name="speaker" />
-              </>
-            }
-          >
-            <About />
-          </Floor>
-          <Floor
-            id="experience"
-            title="Experience"
-            wall="panel"
-            tall={112}
-            beside={["calendar", "cork"]}
-            deal={5}
-            corner="laundry"
-            props={
-              <>
-                <Sprite name="workspace" w={54} h={112} frames={2} />
-                <Prop name="bed" />
-                <Prop name="bedside" />
-                <Prop name="wardrobe" />
-                <Prop name="dresser" />
-                <Prop name="fan" />
-                <Prop name="laundry" />
-                <Prop name="coats" />
-                <Prop name="monstera" />
-                <Prop name="floorlamp" />
-                <Prop name="parcels" />
-              </>
-            }
-          >
-            <Experience />
-          </Floor>
-          <Floor
-            id="skills"
-            title="Technical skills"
-            wall="tiles"
-            tall={92}
-            beside={["pans", "chalk"]}
-            deal={18}
-            corner="ball"
-            props={
-              <>
-                <Prop name="fridge" />
-                <Sprite name="toolbox" w={42} h={34} frames={2} frame={1} />
-                <Sprite name="terminal" w={36} h={48} frames={2} fps={2} />
-                <Prop name="cooker" />
-                <Prop name="worktop" />
-                <Prop name="breakfast" />
-                <Prop name="washer" />
-                <Prop name="bicycle" />
-                <Prop name="bin" />
-                <Prop name="monstera" />
-              </>
-            }
-          >
-            <Skills />
-          </Floor>
-        </div>
-
-        <section
-          id="contact"
-          aria-labelledby="contact-title"
-          className="tile relative bg-deep"
-          style={{
-            ...tile(`garden-${time}`, 320, 110),
-            backgroundRepeat: "repeat-x",
-            backgroundPosition: `calc(50% + ${px(107)}) bottom`,
-            backgroundColor: { day: "#5aa5e6", dusk: "#40306e", night: "#0f1230" }[time],
-          }}
-        >
-          <div className="tile" style={{ ...tile("beam", 48, 20), height: px(20) }} />
-          <Sprite name={`sun-${time}`} w={19} h={19} className="absolute right-[9%] top-28" />
-          <div aria-hidden className="absolute inset-0 hidden lg:block">
-            <Prop name="balloon" className="absolute left-[6%] top-[22%]" style={{ animation: "bob 5s steps(4) infinite" }} />
-            <Prop name="balloon" className="absolute right-[6%] top-[38%] [--s:2px]" style={{ animation: "bob 7s steps(4) infinite" }} />
-            {[
-              "left-[3%] top-[12%]",
-              "left-[17%] top-[15%]",
-              "left-[14%] top-[44%]",
-              "left-[31%] top-[9%]",
-              "right-[27%] top-[11%]",
-              "right-[17%] top-[27%]",
-              "right-[3%] top-[30%]",
-            ].map((at) => (
-              <Sprite key={at} name="cloud" w={24} h={8} className={`absolute ${at}`} />
-            ))}
-          </div>
-          <div className="relative px-5 pt-14 sm:px-8">
-            <h2
-              id="contact-title"
-              className="pixel-box mx-auto mb-10 w-fit bg-frame px-8 pb-3 pt-2 text-[clamp(2.1rem,5vw,3.2rem)] text-snow [--hi:var(--color-steel)] [--lo:var(--color-line)] [text-shadow:0_3px_0_var(--color-ink)]"
-            >
-              Contact
-            </h2>
-            <Contact />
-            <div aria-hidden className="grid items-end justify-center gap-6 pb-1 pt-40 lg:grid-cols-[1fr_auto_1fr]">
-              <div
-                className="hidden flex-wrap-reverse content-start items-start justify-around self-end overflow-hidden lg:flex"
-                style={{ height: px(96), columnGap: px(6) }}
-              >
-                <Prop name="tree" />
-                <Prop name="bench" />
-                <Prop name="bush" />
-                <Prop name="lamppost" />
-              </div>
-              <div className="flex items-end gap-6">
-                <Sprite name="mailbox" w={32} h={50} frames={2} frame={1} />
-                <Sprite name="hero-wave" w={24} h={42} frames={2} fps={3} />
-                <Sprite name="cat-awake" w={34} h={18} frames={2} fps={1} />
-              </div>
-              <div
-                className="hidden flex-wrap-reverse content-start items-start justify-around self-end overflow-hidden lg:flex"
-                style={{ height: px(92), columnGap: px(6) }}
-              >
-                <Prop name="lamppost" />
-                <Prop name="picnic" />
-                <Prop name="barbecue" />
-                <Prop name="birdhouse" />
-                <Prop name="fence" />
-                <Prop name="bush" />
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="bg-night text-snow">
-        <div
-          className="tile"
-          style={{ ...tile("grass", 64, 24), height: px(24), backgroundColor: { day: "#4a9164", dusk: "#1d403d", night: "#12262c" }[time] }}
-        />
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 pb-8 pt-4 sm:px-8">
-          <p>
-            <span className="font-pixel text-xl">{profile.name}</span>, {profile.title}
+      <div className="stage">
+        <aside className="beside">
+          <p className="text-[clamp(60px,7vw,108px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-balance">My portfolio is an app.</p>
+          <p className="mt-7 max-w-[24em] text-[clamp(20px,1.7vw,25px)] leading-[1.42]">
+            I'm {profile.name}, a {profile.title} in {profile.location.split(",")[0]}. I'd rather show you an app than talk about one, so go ahead and use it.
           </p>
-          <p>
-            © {new Date().getFullYear()} {profile.name}
-          </p>
-          <p className="flex gap-6 font-bold">
-            {editor && (
-              <a href="#dashboard" className="inline-flex min-h-11 items-center hover:text-cyan">
-                Edit site
-              </a>
-            )}
-            <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-cyan">
-              GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-cyan">
-              LinkedIn
-            </a>
-          </p>
-        </div>
-      </footer>
-
-      {open === "terminal" && (
-        <Panel label="Terminal" onClose={close} header={<p className="py-1 font-term text-2xl text-cyan">&gt;_ terminal</p>}>
-          <Terminal />
-        </Panel>
-      )}
-      {open && open !== "terminal" && (
-        <Panel
-          label={places.find((p) => p.id === open)!.label}
-          onClose={close}
-          header={
-            <div role="group" aria-label="Sections" className="flex flex-wrap gap-2">
-              {places.map(({ id, label }) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={id === open}
-                  onClick={() => setOpen(id)}
-                  className={`pbtn pixel-box px-3 text-base sm:px-4 ${id === open ? "" : "pbtn-plain"}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          }
-        >
-          <div
-            key={open}
-            tabIndex={0}
-            role="region"
-            aria-label="Section content"
-            className="min-h-0 flex-1 overflow-y-auto border-[6px] border-ink bg-deep p-4 sm:p-6"
-          >
-            {content[open]}
+          <div className="mt-9 flex items-center gap-5">
+            <img src={qr} alt="QR code that opens this site" className="size-[116px] rounded-[18px] bg-white p-3" />
+            <p className="max-w-[13em] font-medium">Scan it to open the app on your own phone.</p>
           </div>
-        </Panel>
-      )}
+        </aside>
+        <Phone route={route} way={way} editor={editor} className="phone-auto" />
+      </div>
     </MotionConfig>
   );
 }

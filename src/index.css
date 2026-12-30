@@ -1,347 +1,124 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-pixel: "Pixelify Sans", "Nunito", monospace;
-  --font-term: "VT323", ui-monospace, monospace;
-  --color-ink: #0a0718;
-  --color-night: #0e0923;
-  --color-deep: #130d2e;
-  --color-panel: #1a1440;
-  --color-chip: #231b56;
-  --color-frame: #2e2465;
-  --color-line: #463a8c;
-  --color-steel: #9485dd;
-  --color-mute: #b3abde;
-  --color-snow: #eef0ff;
-  --color-cyan: #5fd4ff;
-  --color-pink: #ff5cab;
-  --color-hot: #ff2e93;
+  --font-sans: "Rubik", system-ui, sans-serif;
+  --color-mint: #c9f0da;
+  --color-leaf: #e3f7ec;
+  --color-edge: #cfe5d8;
+  --color-moss: #44695a;
+  --color-forest: #0d3b2a;
+  --color-orange: #ff7a45;
+  --color-peach: #ffe4d8;
+  --color-rust: #ad3e15;
+  --color-navy: #060e34;
 }
 
 @layer base {
-  :root {
-    --s: 2px; /* one art pixel. Whole numbers only. */
-  }
-  @media (min-width: 1000px) {
-    :root {
-      --s: 3px;
-    }
-  }
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 64px;
-    background: var(--color-night);
-  }
   body {
-    color: var(--color-snow);
-    background: var(--color-night);
+    background: var(--color-mint);
+    color: var(--color-forest);
     font-size: 17px;
-    font-weight: 500;
-    line-height: 1.6;
-    overflow-x: clip;
+    line-height: 1.5;
   }
-  body:has(dialog[open]) {
-    overflow: hidden;
-  }
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-pixel);
-    font-weight: 600;
-    line-height: 1.08;
-    text-wrap: balance;
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
   }
   button {
     cursor: pointer;
   }
   ::selection {
-    background: var(--color-hot);
-    color: var(--color-ink);
+    background: var(--color-orange);
+    color: var(--color-forest);
   }
   :focus-visible {
-    outline: 3px solid var(--color-cyan);
-    outline-offset: 6px;
+    outline: 3px solid var(--color-orange);
+    outline-offset: 2px;
   }
 }
 
-/* Boxes with stepped pixel corners: four hard shadows make the outline, two insets the light and shade. */
-@utility pixel-box {
-  --e: 3px;
-  box-shadow:
-    0 calc(var(--e) * -1) var(--color-ink),
-    0 var(--e) var(--color-ink),
-    calc(var(--e) * -1) 0 var(--color-ink),
-    var(--e) 0 var(--color-ink),
-    inset var(--e) var(--e) var(--hi, transparent),
-    inset calc(var(--e) * -1) calc(var(--e) * -1) var(--lo, transparent);
+/* Screens still scroll, by wheel, touch and keys, but show no bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-@utility paper {
-  --hi: var(--color-cyan);
-  --lo: var(--color-line);
-  background: var(--color-panel);
-  color: var(--color-snow);
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  overflow: hidden;
+}
+.beside {
+  display: none;
 }
 
-@utility pbtn {
-  --hi: #ffc2e0;
-  --lo: #b3146b;
+/* On a phone the app is the whole screen. */
+@utility phone {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #fff;
+}
+/* On anything larger it sits in a device. */
+@utility device {
+  box-sizing: border-box;
+  width: 398px;
+  height: min(850px, calc(100dvh - 40px));
+  border: 12px solid #0b1f17;
+  border-radius: 60px;
+}
+@media (min-width: 520px) and (min-height: 600px) {
+  .phone-auto {
+    @apply device;
+  }
+}
+@media (min-width: 1024px) and (min-height: 600px) {
+  .stage {
+    grid-template-columns: minmax(0, 700px) auto;
+    justify-content: center;
+    gap: clamp(48px, 9vw, 160px);
+    padding-inline: 48px;
+  }
+  .beside {
+    display: block;
+  }
+}
+
+/* Dashboard */
+@utility card {
+  border: 1px solid var(--color-edge);
+  border-radius: 24px;
+  background: #fff;
+}
+@utility btn {
   display: inline-flex;
   min-height: 46px;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 3px;
-  padding: 6px 18px 8px;
-  background: var(--color-pink);
-  color: var(--color-ink);
-  font-weight: 800;
+  padding: 8px 20px;
+  border-radius: 23px;
+  background: var(--color-forest);
+  color: #fff;
+  font-weight: 600;
   line-height: 1.2;
   &:hover {
-    background: #ff8ac6;
+    background: #15543c;
   }
-  &:active {
-    translate: 0 3px;
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
   }
 }
-
-@utility pbtn-plain {
-  --hi: var(--color-steel);
-  --lo: var(--color-line);
-  background: var(--color-frame);
-  color: var(--color-snow);
+@utility btn-plain {
+  background: var(--color-leaf);
+  color: var(--color-forest);
   &:hover {
-    background: var(--color-line);
-  }
-}
-
-@utility tile {
-  image-rendering: pixelated;
-  background-repeat: repeat;
-}
-
-.sprite {
-  display: block;
-  flex: none;
-  width: calc(var(--w) * var(--s));
-  height: calc(var(--h) * var(--s));
-  background-size: calc(var(--w) * var(--n) * var(--s)) 100%;
-  background-position-x: calc(var(--f, 0) * var(--w) * var(--s) * -1);
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-}
-.sprite-run {
-  animation: sprite-run var(--t) steps(var(--n)) infinite;
-}
-@keyframes sprite-run {
-  from {
-    background-position-x: 0;
-  }
-  to {
-    background-position-x: calc(var(--w) * var(--n) * var(--s) * -1);
-  }
-}
-@keyframes bob {
-  50% {
-    translate: 0 calc(var(--s) * -2);
-  }
-}
-@keyframes drift {
-  from {
-    translate: calc(var(--s) * -26) 0;
-  }
-  to {
-    translate: calc(var(--s) * 76) 0;
-  }
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-@keyframes ride {
-  0% {
-    left: calc(var(--s) * -60);
-  }
-  38%,
-  56% {
-    left: calc(50% - var(--s) * 40);
-  }
-  100% {
-    left: 100%;
-  }
-}
-@keyframes heart {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 calc(var(--s) * -12);
-    opacity: 0;
-  }
-}
-
-/* Every section fills the screen, with its content centred in the space left. */
-#main section {
-  display: flex;
-  flex-direction: column;
-}
-#main #home {
-  min-height: calc(100svh - 64px);
-}
-#main #contact {
-  min-height: 66svh;
-}
-#main section > * {
-  flex-shrink: 0;
-}
-#home > .tile {
-  display: grid;
-  flex-grow: 1;
-  align-items: center;
-}
-#home > .tile > * {
-  width: 100%;
-}
-:is(#about, #experience, #projects, #skills) > :nth-child(2),
-#contact > :last-child {
-  display: flex;
-  flex-grow: 1;
-  flex-direction: column;
-}
-:is(#about, #experience, #projects, #skills) > :nth-child(2) > .mt-10 {
-  margin-block: auto;
-  padding-top: 24px;
-}
-:is(#about, #experience, #projects, #skills) > :nth-child(2) {
-  --spacing: 0.2rem;
-  padding-bottom: 28px;
-}
-:is(#about, #experience, #projects, #skills) > :nth-child(2) .min-h-11 {
-  min-height: 44px;
-}
-:is(#about, #experience, #projects, #skills) > :first-child,
-:is(#about, #experience, #projects, #skills) > :nth-child(2) > .grid,
-#contact > :first-child {
-  --s: 2px;
-}
-#main section > .relative h2 {
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
-}
-#projects li::before {
-  top: 15px;
-}
-#contact > :last-child {
-  padding-top: 32px;
-}
-#contact h2 {
-  margin-bottom: 28px;
-}
-#contact .pt-40 {
-  padding-top: 48px;
-}
-#contact > :last-child > .paper {
-  width: 100%;
-  margin-block: auto;
-}
-#contact > :last-child > :last-child {
-  width: 100%;
-}
-@media (min-width: 1000px) {
-  #experience ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-  /* The current job takes a full row, so the ticks pair up with no hole. */
-  #experience ul > .pixel-box {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-}
-@media (min-width: 1000px) {
-  :is(#about, #experience, #projects, #skills) > :last-child {
-    --s: 2px;
-  }
-}
-
-/* Depth: a floor in perspective, thickness on the pixel boxes, and movement from src/depth.ts. */
-.floor3d {
-  transform-origin: calc(50% + var(--px, 0) * 60px) 0;
-  transform: perspective(900px) rotateX(60deg);
-}
-#home button.text-left > .sprite:not(.absolute),
-#main [class*="flex-wrap-reverse"] .sprite {
-  filter: drop-shadow(var(--s) calc(var(--s) * -1) 0 var(--color-frame)) drop-shadow(var(--s) 0 0 var(--color-ink));
-}
-#home > .relative > button.text-left,
-#home [aria-label="Pet the cat"],
-#home [data-hero="home"] {
-  translate: calc(var(--px, 0) * -7px) calc(var(--py, 0) * -2px);
-}
-#home button[title] > .sprite:first-child {
-  scale: 1.1;
-  translate: calc(var(--px, 0) * var(--s) * 2.5) calc(var(--py, 0) * var(--s) * 1.5);
-}
-.pixel-box {
-  --d: 3px;
-  box-shadow:
-    0 calc(var(--e) * -1) var(--color-ink),
-    0 var(--e) var(--color-ink),
-    calc(var(--e) * -1) 0 var(--color-ink),
-    var(--e) 0 var(--color-ink),
-    inset var(--e) var(--e) var(--hi, transparent),
-    inset calc(var(--e) * -1) calc(var(--e) * -1) var(--lo, transparent),
-    0 calc(var(--e) + var(--d)) var(--lo, var(--color-line)),
-    calc(var(--e) * -1) var(--d) var(--color-ink),
-    var(--e) var(--d) var(--color-ink),
-    0 calc(var(--e) * 2 + var(--d)) var(--color-ink);
-}
-.pixel-box:is(.paper, h2, article) {
-  --d: 8px;
-}
-.pbtn.pixel-box {
-  --d: 5px;
-}
-.pbtn.pixel-box:active {
-  --d: 0px;
-  translate: 0 5px;
-}
-@property --rx {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@property --ry {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-#projects article {
-  transition:
-    --rx 0.4s ease-out,
-    --ry 0.4s ease-out;
-}
-#projects article.tilt3d {
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
-}
-
-dialog {
-  margin: auto;
-  &::backdrop {
-    background: #05030fd9;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  ::before,
-  ::after {
-    animation: none !important;
-    transition: none !important;
+    background: var(--color-mint);
   }
 }

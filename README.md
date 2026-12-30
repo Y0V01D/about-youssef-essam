@@ -1,29 +1,28 @@
 # Youssef Essam, portfolio
 
-An interactive pixel art apartment. React, TypeScript, Vite, Tailwind CSS 4 and Framer Motion.
+A portfolio that works like a mobile app: full screen on a phone, inside a phone on larger screens. React, TypeScript, Vite, Tailwind CSS 4 and Framer Motion.
 
 ```sh
 npm install
 npm run dev      # local server
-npm test         # room layout and terminal commands
+npm test         # addresses, content checks and the save function
 npm run lint
 npm run build    # type check and production build in dist/
 ```
 
-- `src/data/portfolio.ts`: all text, links, projects and skills. The page, the panels and the terminal read from it.
-- `src/world`: the room, the walking character, floors, panels and terminal
-- `src/content`: the five sections, shown both on the page and in the panels
-- `src/assets/pixel`: the sprites, 1:1 PNGs that open in Aseprite
-- `tools/make_art.py`: draws every sprite from one palette (`python3 tools/make_art.py`, needs Pillow). Running it replaces hand edits.
-- `tools/logo-source.png`: the original logo, which the script traces for the wall sign and the menu
+- `src/app/route.ts`: addresses, such as `#projects/mwsla`
+- `src/app/screens.tsx`: the five tabs and the project screen
+- `src/app/Phone.tsx`: the phone, the tab bar and the screen transitions
 - `src/components/TechLogo.tsx`: maps a skill name to its logo from React Icons
+- `src/assets/qr.svg`: opens the live address. Make a new one if the domain changes.
 - `public/og.png`: link preview. Its URL in `index.html` is absolute, so update it if the domain changes.
+- `public/manifest.webmanifest`: lets visitors add the site to their home screen
 
 ## Edit the content
 
 All text, links, skills, projects and screenshots are in `src/data/content.json`.
 
-- **With the dashboard:** open the site with `#dashboard` at the end of the address. It checks the fields and shows a preview.
+- **With the dashboard:** open the site with `#dashboard` at the end of the address. It checks the fields and shows a preview that you can tap through.
 - **On claude.ai:** Save publishes `content.json` beside the page for every visitor. Only an editor of the page can save.
 - **On Vercel:** open `https://<your site>/#dashboard` and sign in with the edit password. Save commits `src/data/content.json` to GitHub, and Vercel rebuilds the site in about a minute.
 - **Locally:** there is no server, so Save is hidden. Press Download and put the file in `src/data/`.

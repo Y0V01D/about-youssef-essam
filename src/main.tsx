@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import Dashboard from "./dashboard/Dashboard";
 import { loadContent, restoreDraft } from "./dashboard/host";
-import { startDepth } from "./depth";
 import "./index.css";
 
 const isDashboard = () => location.hash === "#dashboard";
@@ -29,5 +28,3 @@ createRoot(document.getElementById("root")!).render(
     <Root />
   </StrictMode>,
 );
-
-startDepth();
