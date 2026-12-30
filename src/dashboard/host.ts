@@ -4,13 +4,14 @@ import { getContent, isContent, setContent, type Content } from "../data/portfol
 type Host = {
   use(name: "artifact"): Promise<{ publish(files: Record<string, string>): Promise<unknown> } | null>;
   use(name: "user"): Promise<{ canEdit(): Promise<boolean> } | null>;
-  use(name: "downloads"): Promise<{ save(file: { filename: string; data: string }): Promise<unknown> } | null>;
+  use(name: "downloads"): Promise<{ save(file: { filename: string; data: string | Blob }): Promise<unknown> } | null>;
 };
 const host = (window as { claude?: Host }).claude;
 export const hosted = !!host;
 
 const FILE = "content.json";
 const DRAFT = "content-draft";
+export const RESUME = "youssef-essam-resume.pdf";
 const API = "/api/content";
 const toJson = (content: Content) => JSON.stringify(content, null, 2) + "\n";
 
@@ -150,4 +151,14 @@ export async function downloadContent(content: Content): Promise<string | undefi
   const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
   Object.assign(document.createElement("a"), { href: url, download: FILE }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** claude.ai blocks plain download links, so there the file goes through its own save prompt. */
+export async function downloadResume() {
+  try {
+    const file = await fetch(RESUME);
+    if (file.ok) await (await host?.use("downloads"))?.save({ filename: RESUME, data: await file.blob() });
+  } catch {
+    // The visitor said no, or this view cannot save files.
+  }
 }

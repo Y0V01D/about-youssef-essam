@@ -17,6 +17,7 @@ npm run build    # type check and production build in dist/
 - `tools/make_art.py`: draws every sprite from one palette (`python3 tools/make_art.py`, needs Pillow). Running it replaces hand edits.
 - `tools/logo-source.png`: the original logo, which the script traces for the wall sign and the menu
 - `src/components/TechLogo.tsx`: maps a skill name to its logo from React Icons
+- `public/youssef-essam-resume.pdf`: the resume behind the Resume buttons. Replace the file and keep the name.
 - `public/og.png`: link preview. Its URL in `index.html` is absolute, so update it if the domain changes.
 
 ## Edit the content

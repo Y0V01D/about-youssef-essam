@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import ResumeLink from "../components/ResumeLink";
 import { useContent } from "../data/portfolio";
 import Sprite from "../world/Sprite";
 
@@ -31,6 +32,9 @@ export default function Contact() {
         <button type="button" onClick={copy} className="pbtn pbtn-plain pixel-box">
           Copy address
         </button>
+        <ResumeLink>Download resume</ResumeLink>
+      </div>
+      <div className="-ml-[3px] mt-3 flex flex-wrap gap-3">
         <a href={profile.github} target="_blank" rel="noreferrer" className="pbtn pbtn-plain pixel-box">
           <FaGithub aria-hidden /> GitHub
         </a>

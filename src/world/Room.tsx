@@ -2,6 +2,7 @@ import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, u
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { firstName, places, useContent, type PlaceId } from "../data/portfolio";
+import ResumeLink from "../components/ResumeLink";
 import { px, tile } from "./art";
 import { SIZE, type Item, type Layout } from "./layout";
 import Prop from "./Prop";
@@ -148,6 +149,7 @@ export function Board({ onOpen, className, style }: { onOpen: (t: Target) => voi
         <button type="button" className="pbtn pbtn-plain pixel-box" onClick={() => onOpen("contact")}>
           Contact Me
         </button>
+        <ResumeLink>Resume</ResumeLink>
       </div>
       <div className="mt-1 flex gap-6 font-bold">
         <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-pink">
