@@ -170,6 +170,7 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
   const room = useLayout();
   const reduced = useReducedMotion();
   const x = useMotionValue(room.start);
+  const y = useMotionValue(0);
   const left = useTransform(x, (v) => `calc(${Math.round(v)} * var(--s))`);
   const [pose, setPose] = useState<"wave" | "idle" | "walk">("wave");
   const [facing, setFacing] = useState(1);
@@ -224,23 +225,31 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
   useEffect(() => {
     held.current = 0;
     if (paused) return;
-    const dir: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
+    // Codes are places on the keyboard, so these work with an Arabic layout too.
+    const dir: Record<string, number> = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 };
     const down = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || scrollY > innerHeight * 0.4) return;
-      if (dir[e.key]) {
+      if (dir[e.code]) {
         e.preventDefault();
+        // A focused button would take Space for itself, so walking lets go of it.
+        (document.activeElement as HTMLElement | null)?.blur();
         trip.current?.stop();
-        held.current = dir[e.key];
-        setFacing(dir[e.key]);
+        held.current = dir[e.code];
+        setFacing(dir[e.code]);
         setPose("walk");
-      } else if (e.key.toLowerCase() === "e") visitNear.current();
+      } else if (e.code === "Space" && e.target === document.body && !reduced) {
+        e.preventDefault();
+        if (!y.isAnimating()) animate(y, [0, -20 * room.scale, 0], { duration: 0.5, ease: ["easeOut", "easeIn"] });
+      } else if (e.repeat) return;
+      else if (e.code === "KeyW" || e.code === "KeyE") visitNear.current();
+      else if (e.code === "KeyS") document.getElementById("projects")?.scrollIntoView();
     };
     const halt = () => {
       if (!held.current) return;
       held.current = 0;
       setPose("idle");
     };
-    const up = (e: KeyboardEvent) => dir[e.key] === held.current && halt();
+    const up = (e: KeyboardEvent) => dir[e.code] === held.current && halt();
     addEventListener("keydown", down);
     addEventListener("keyup", up);
     addEventListener("blur", halt);
@@ -249,7 +258,7 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
       removeEventListener("keyup", up);
       removeEventListener("blur", halt);
     };
-  }, [paused]);
+  }, [paused, reduced, room.scale, y]);
 
   useAnimationFrame((_, delta) => {
     if (!held.current) return;
@@ -328,7 +337,8 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
               className="pixel-box bg-frame px-4 py-2 text-balance text-center text-[16px] font-bold leading-snug text-snow [--hi:var(--color-steel)] [--lo:var(--color-line)]"
               style={{ marginTop: px(14) }}
             >
-              Click anything, or walk with <kbd className="font-sans">← →</kbd> and press <kbd className="font-sans">E</kbd>
+              Click anything, or walk with <kbd className="whitespace-nowrap font-sans">A D</kbd>, jump with <kbd className="font-sans">Space</kbd> and press{" "}
+              <kbd className="font-sans">E</kbd>
             </p>
           </div>
         )}
@@ -339,7 +349,7 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
           data-hero="home"
           aria-hidden
           className="pointer-events-none absolute left-0"
-          style={{ x: left, bottom: px(room.board ? room.h - room.base - 13 : 5), visibility: away ? "hidden" : undefined }}
+          style={{ x: left, y, bottom: px(room.board ? room.h - room.base - 13 : 5), visibility: away ? "hidden" : undefined }}
         >
           <span className="block" style={{ scale: `${pose === "walk" ? facing : 1} 1` }}>
             {pose === "walk" && <Sprite name="hero-walk" w={24} h={42} frames={4} fps={9} />}
