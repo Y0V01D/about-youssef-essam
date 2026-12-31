@@ -207,29 +207,29 @@
 #home > .tile > * {
   width: 100%;
 }
-:is(#about, #experience, #projects, #skills) > :nth-child(2),
+.floor > :last-child,
 #contact > :last-child {
   display: flex;
   flex-grow: 1;
   flex-direction: column;
 }
-:is(#about, #experience, #projects, #skills) > :nth-child(2) > .mt-10 {
-  margin-block: auto;
-  padding-top: 24px;
+/* Each floor is at least a screen tall and its content fills it, edge to edge. */
+#main .floor {
+  min-height: calc(100svh - 64px);
 }
-:is(#about, #experience, #projects, #skills) > :nth-child(2) {
+.floor-content {
+  display: grid;
+  flex-grow: 1;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 28px;
   --spacing: 0.2rem;
-  padding-bottom: 28px;
 }
-:is(#about, #experience, #projects, #skills) > :nth-child(2) .min-h-11 {
-  min-height: 44px;
-}
-:is(#about, #experience, #projects, #skills) > :first-child,
-:is(#about, #experience, #projects, #skills) > :nth-child(2) > .grid,
+.floor > :first-child,
+.floor > :last-child > .relative,
 #contact > :first-child {
   --s: 2px;
 }
-#main section > .relative h2 {
+#main section h2 {
   font-size: clamp(1.9rem, 4vw, 2.5rem);
 }
 #projects li::before {
@@ -260,11 +260,6 @@
   #experience ul > .pixel-box {
     grid-column: 1 / -1;
     order: -1;
-  }
-}
-@media (min-width: 1000px) {
-  :is(#about, #experience, #projects, #skills) > :last-child {
-    --s: 2px;
   }
 }
 
@@ -357,9 +352,7 @@
   }
 }
 @media (min-width: 2500px) {
-  #main section > .relative > .mt-10,
   #contact > :last-child > .paper,
-  [data-said] > *,
   dialog {
     zoom: var(--z);
     --s: calc(var(--art) / var(--z));
@@ -367,8 +360,7 @@
   .paper .\[--s\:2px\] {
     --s: calc(var(--small) / var(--z));
   }
-  :is(#about, #experience, #projects, #skills) > :is(:first-child, :last-child),
-  :is(#about, #experience, #projects, #skills) > :nth-child(2) > .grid {
+  .floor > :first-child {
     --s: var(--small);
   }
   #main section > .relative h2 {
@@ -377,6 +369,66 @@
   #root > header ul {
     font-size: calc(17px * var(--z));
     gap: calc(28px * var(--z));
+  }
+}
+
+/* Floors fill the width, so their text and art grow with it. */
+@media (min-width: 1330px) {
+  .floor {
+    --z: 1.15;
+    --art: 4px;
+    --small: 2px;
+  }
+}
+@media (min-width: 1700px) {
+  .floor {
+    --z: 1.4;
+    --art: 5px;
+    --small: 3px;
+  }
+}
+@media (min-width: 2100px) {
+  .floor {
+    --z: 1.7;
+    --art: 6px;
+    --small: 3px;
+  }
+}
+@media (min-width: 2500px) {
+  .floor {
+    --z: 2;
+    --art: 7px;
+    --small: 4px;
+  }
+}
+@media (min-width: 3000px) {
+  .floor {
+    --z: 2.4;
+    --art: 8px;
+    --small: 5px;
+  }
+}
+@media (min-width: 3600px) {
+  .floor {
+    --z: 2.9;
+    --art: 10px;
+    --small: 6px;
+  }
+}
+@media (min-width: 1330px) {
+  /* Room for the ladder. */
+  .floor > :last-child {
+    padding-right: 126px;
+  }
+  .floor-content {
+    zoom: var(--z);
+    --s: calc(var(--art) / var(--z));
+  }
+  .floor-content .\[--s\:2px\] {
+    --s: calc(var(--small) / var(--z));
+  }
+  #main .floor h2 {
+    font-size: calc(2.5rem * var(--z));
   }
 }
 
@@ -396,19 +448,5 @@ dialog {
   ::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-
-/* Clickable objects on the floors */
-.station:hover > .block,
-.station:focus-visible > .block {
-  translate: 0 calc(var(--s) * -2);
-}
-.hop {
-  animation: hop 0.36s steps(6);
-}
-@keyframes hop {
-  40% {
-    translate: 0 calc(var(--s) * -8);
   }
 }

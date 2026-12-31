@@ -16,7 +16,6 @@ import HeroTravel, { type HeroPlace } from "./world/HeroTravel";
 import Panel from "./world/Panel";
 import Room, { type Target } from "./world/Room";
 import Prop from "./world/Prop";
-import Station from "./world/Station";
 import Sprite from "./world/Sprite";
 import Terminal from "./world/Terminal";
 import { cairoTime, TIMES } from "./world/time";
@@ -56,118 +55,16 @@ export default function App() {
 
         <div className="relative">
           <Climber shown={hero === "ladder"} paused={open !== null} />
-          <Floor
-            id="projects"
-            title="Projects"
-            wall="concrete"
-            tall={90}
-            beside={["flow", "neon"]}
-            deal={10}
-            corner="monstera"
-            onTerminal={() => setOpen("terminal")}
-            props={
-              <>
-                <Station name="computer">
-                  <Sprite name="computer" w={56} h={40} frames={10} fps={2.5} style={{ marginLeft: px(14) }} />
-                  <Sprite name="desk" w={84} h={44} />
-                </Station>
-                <Station name="kiosk" />
-                <Station name="phones" />
-                <Station name="cabinet" />
-                <Station name="alarm" />
-                <Station name="launch" />
-                <Station name="easel" />
-                <Station name="robot" />
-                <Sprite name="plant" w={30} h={52} />
-                <Prop name="floorlamp" />
-              </>
-            }
-          >
+          <Floor id="projects" title="Projects" wall="concrete">
             <Projects />
           </Floor>
-          <Floor
-            id="about"
-            title="About me"
-            wall="slats"
-            tall={118}
-            beside={["wall-art-19", "ledge-9"]}
-            deal={0}
-            corner="rucksack"
-            onTerminal={() => setOpen("terminal")}
-            props={
-              <>
-                <Station name="bookshelf">
-                  <Sprite name="bookshelf" w={48} h={118} frames={2} />
-                </Station>
-                <Station name="cat">
-                  <Sprite name="cat-sleep" w={34} h={18} frames={2} fps={1} />
-                </Station>
-                <Station name="branches" />
-                <Prop name="sofa" />
-                <Station name="coffee" />
-                <Prop name="floorlamp" />
-                <Prop name="armchair" />
-                <Prop name="monstera" />
-                <Sprite name="plant" w={30} h={52} />
-              </>
-            }
-          >
+          <Floor id="about" title="About me" wall="slats">
             <About />
           </Floor>
-          <Floor
-            id="experience"
-            title="Experience"
-            wall="panel"
-            tall={112}
-            beside={["calendar", "cork"]}
-            deal={5}
-            corner="bin"
-            onTerminal={() => setOpen("terminal")}
-            props={
-              <>
-                <Station name="workspace">
-                  <Sprite name="workspace" w={54} h={112} frames={2} />
-                </Station>
-                <Station name="kanban" />
-                <Station name="pipeline" />
-                <Station name="meeting" />
-                <Station name="rack" />
-                <Prop name="monstera" />
-                <Prop name="floorlamp" />
-                <Sprite name="plant" w={30} h={52} />
-              </>
-            }
-          >
+          <Floor id="experience" title="Experience" wall="panel">
             <Experience />
           </Floor>
-          <Floor
-            id="skills"
-            title="Technical skills"
-            wall="tiles"
-            tall={92}
-            beside={["pegs", "chalk"]}
-            deal={18}
-            corner="coffee"
-            onTerminal={() => setOpen("terminal")}
-            props={
-              <>
-                <Station name="toolbox">
-                  <Sprite name="toolbox" w={42} h={34} frames={2} frame={1} />
-                </Station>
-                <Station name="terminal">
-                  <Sprite name="terminal" w={36} h={48} frames={2} fps={2} />
-                </Station>
-                <Station name="blocs" />
-                <Station name="layers" />
-                <Station name="api" />
-                <Station name="signpost" />
-                <Station name="globe" />
-                <Prop name="monstera" />
-                <Station name="bin" />
-                <Sprite name="plant" w={30} h={52} />
-              </>
-            }
-          >
+          <Floor id="skills" title="Technical skills" wall="tiles">
             <Skills />
           </Floor>
 
@@ -186,7 +83,7 @@ export default function App() {
           <Sprite name={`sun-${time}`} w={19} h={19} className="absolute right-[9%] top-28" />
           <div aria-hidden className="absolute inset-0 hidden lg:block">
             <Prop name="balloon" className="absolute left-[6%] top-[22%]" style={{ animation: "bob 5s steps(4) infinite" }} />
-            <Prop name="balloon" className="absolute right-[13%] top-[38%] min-[2500px]:right-[20%] [--s:2px]" style={{ animation: "bob 7s steps(4) infinite" }} />
+            <Prop name="balloon" className="absolute right-[13%] top-[38%] [--s:2px]" style={{ animation: "bob 7s steps(4) infinite" }} />
             {[
               "left-[3%] top-[12%]",
               "left-[17%] top-[15%]",
@@ -226,7 +123,7 @@ export default function App() {
                 <Sprite name="cat-awake" w={34} h={18} frames={2} fps={1} />
               </div>
               <div
-                className="hidden flex-wrap-reverse content-start items-start justify-around self-end overflow-hidden lg:flex min-[1330px]:mr-[max(66px,calc((100vw-1120px)/4+15px))]"
+                className="hidden flex-wrap-reverse content-start items-start justify-around self-end overflow-hidden lg:flex min-[1330px]:mr-[78px]"
                 style={{ height: px(92), columnGap: px(6) }}
               >
                 <Prop name="lamppost" />

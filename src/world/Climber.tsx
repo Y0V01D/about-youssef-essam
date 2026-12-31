@@ -41,7 +41,7 @@ export default function Climber({ shown, paused }: { shown: boolean; paused: boo
   return (
     <div
       aria-hidden
-      className="tile pointer-events-none absolute right-[max(12px,calc((100vw-1120px)/4-39px))] z-10 hidden overflow-clip min-[1330px]:block"
+      className="tile pointer-events-none absolute right-6 z-10 hidden overflow-clip min-[1330px]:block"
       style={{ ...tile("ladder", 26, 10), width: px(26), bottom: 0, top: -(room.h - room.base - 13) * room.scale }}
     >
       <div data-hero="ladder" className="sticky top-[46vh]" style={{ marginLeft: px(1), width: px(24), visibility: shown ? undefined : "hidden" }}>

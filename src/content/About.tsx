@@ -1,6 +1,5 @@
 import { firstName, useContent } from "../data/portfolio";
 import { tile } from "../world/art";
-import Prop from "../world/Prop";
 import Sprite from "../world/Sprite";
 
 export default function About() {
@@ -8,15 +7,12 @@ export default function About() {
   return (
     <div className="paper pixel-box relative grid md:grid-cols-2">
       <span aria-hidden className="absolute inset-y-0 left-1/2 hidden w-3 -translate-x-1/2 border-x-[3px] border-line bg-line md:block" />
-      <div className="flex flex-col gap-5 p-4 text-lg min-[390px]:p-7 sm:p-10">
+      <div className="flex flex-col justify-center gap-5 p-4 text-lg min-[390px]:p-7 sm:p-10">
         {about.map((text, i) => (
           <p key={i}>{text}</p>
         ))}
-        <span className="mx-auto mt-auto hidden lg:block">
-          <Prop name="desktop" />
-        </span>
       </div>
-      <div className="border-t-[3px] border-line p-4 min-[390px]:p-7 sm:p-10 md:border-0">
+      <div className="flex flex-col justify-center border-t-[3px] border-line p-4 min-[390px]:p-7 sm:p-10 md:border-0">
         <div className="flex items-end gap-4 min-[390px]:gap-6">
           <div
             role="img"
