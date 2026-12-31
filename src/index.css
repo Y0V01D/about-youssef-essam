@@ -345,3 +345,17 @@ dialog {
     transition: none !important;
   }
 }
+
+/* Clickable objects on the floors */
+.station:hover > .block,
+.station:focus-visible > .block {
+  translate: 0 calc(var(--s) * -2);
+}
+.hop {
+  animation: hop 0.36s steps(6);
+}
+@keyframes hop {
+  40% {
+    translate: 0 calc(var(--s) * -8);
+  }
+}

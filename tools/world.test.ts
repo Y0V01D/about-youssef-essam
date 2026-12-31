@@ -1,4 +1,5 @@
 // Run: npm test
+import { stations } from "../src/world/stations.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { runCommand } from "../src/world/commands.ts";
@@ -41,4 +42,15 @@ test("the dashboard refuses broken content", async () => {
   assert.ok(isContent({ ...good, profile: { ...good.profile, resume: "data:application/pdf;base64,JVBERi0=" } }));
   assert.ok(!isContent({ ...good, profile: { ...good.profile, resume: 1 } }));
   assert.equal(problems({ ...good, profile: { ...good.profile, resume: "data:text/html,x" } }).length, 1);
+});
+
+test("every object on the floors has something to say", async () => {
+  const { getContent } = await import("../src/data/portfolio.ts");
+  const c = getContent();
+  const bare = { ...c, projects: [], experience: { ...c.experience, work: [] } };
+  for (const [name, { text }] of Object.entries(stations))
+    for (const content of [c, bare]) {
+      const said = typeof text === "function" ? text(content) : text;
+      assert.ok(said && !said.includes("undefined"), name);
+    }
 });

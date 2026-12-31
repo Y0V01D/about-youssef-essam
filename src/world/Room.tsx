@@ -107,9 +107,9 @@ function Backdrop({ room, time, onTime }: { room: Layout; time: Time; onTime: ()
         room.h - room.base >= 36 &&
         (
           [
-            ["skateboard", 0.05],
-            ["console", 0.25],
-            ["ball", 0.44],
+            ["cables", 0.05],
+            ["keyboard", 0.25],
+            ["headset", 0.44],
             ["rucksack", 0.8],
           ] as const
         ).map(([name, at]) => <Prop key={name} name={name} className="absolute" style={{ left: px(Math.round(room.w * at)), bottom: px(3) }} />)}

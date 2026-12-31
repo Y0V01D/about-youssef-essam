@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useContent } from "../data/portfolio";
 import { px, tile } from "./art";
 import { pile } from "./pile";
 import Prop, { type PropName } from "./Prop";
+import { stations, type StationInfo, type StationName } from "./stations";
 
 type Props = {
   id: string;
@@ -18,6 +20,7 @@ type Props = {
   deal: number;
   /** Object right of the ladder on very wide screens. */
   corner: PropName;
+  onTerminal: () => void;
 };
 
 /** Column of wall decorations. What does not fit wraps to a hidden second column. */
@@ -35,7 +38,50 @@ function Hung({ from }: { from: number }) {
 }
 
 /** One storey of the apartment: ceiling beam, wall, hanging sign, furniture on the floor. */
-export default function Floor({ id, title, wall, children, props, tall, beside, deal, corner }: Props) {
+export default function Floor({ id, title, wall, children, props, tall, beside, deal, corner, onTerminal }: Props) {
+  const content = useContent();
+  const row = useRef<HTMLDivElement>(null);
+  const saying = useRef<HTMLDivElement>(null);
+  const [said, setSaid] = useState<{ name: StationName; x: number; y: number } | null>(null);
+  const info: StationInfo | null = said && stations[said.name];
+
+  // Objects that do not fit wrap to a second row, which is cut off. Hide them, so Tab does not land on something unseen.
+  useEffect(() => {
+    const el = row.current!;
+    const fit = () => {
+      const floor = el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(el).paddingBottom);
+      for (const child of el.children as unknown as HTMLElement[]) child.style.visibility = child.getBoundingClientRect().bottom < floor - 4 ? "hidden" : "";
+      setSaid(null);
+    };
+    const watch = new ResizeObserver(fit);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!said) return;
+    saying.current!.scrollIntoView({ block: "nearest" });
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : ![row, saying].some((r) => r.current!.contains(e.target as Node))) setSaid(null);
+    };
+    addEventListener("keydown", close);
+    addEventListener("pointerdown", close);
+    return () => {
+      removeEventListener("keydown", close);
+      removeEventListener("pointerdown", close);
+    };
+  }, [said]);
+
+  const click = (e: MouseEvent) => {
+    const button = (e.target as Element).closest<HTMLElement>("[data-station]");
+    if (!button) return;
+    const name = button.dataset.station as StationName;
+    if (said?.name === name) return setSaid(null);
+    const box = button.getBoundingClientRect();
+    const base = row.current!.getBoundingClientRect();
+    setSaid({ name, x: box.left + box.width / 2 - base.left, y: base.bottom - box.top });
+  };
+
   const side = (name: PropName) => (
     <div aria-hidden className="hidden items-center justify-center lg:flex" style={{ height: px(40), marginTop: px(4), marginBottom: px(-8) }}>
       <Prop name={name} />
@@ -78,11 +124,32 @@ export default function Floor({ id, title, wall, children, props, tall, beside, 
           <div className="tile floor3d" style={{ ...tile("floor", 96, 32), height: px(36) }} />
         </div>
         <div
-          aria-hidden
+          ref={row}
+          onClick={click}
           className="relative flex flex-wrap-reverse content-start items-start justify-between overflow-hidden px-5 min-[1330px]:pr-[calc(max(12px,25vw-319px)+96px)]"
-          style={{ height: px(tall + 10), paddingBottom: px(10), columnGap: px(9) }}
+          style={{ height: px(tall + 20), paddingBottom: px(10), columnGap: px(9) }}
         >
           {props}
+        </div>
+        {/* Above the tallest object, so it never covers another one, with a line down to the one it is about. */}
+        {said && <span aria-hidden className="pointer-events-none absolute top-0 z-20 bg-cyan" style={{ left: said.x - 1.5, width: 3, bottom: said.y + 6 }} />}
+        <div role="status">
+          {said && info && (
+            <div
+              ref={saying}
+              data-said
+              className="paper pixel-box absolute z-20 scroll-mt-20 w-[min(320px,calc(100%-24px))] px-5 py-3"
+              style={{ left: `clamp(12px, ${said.x - 160}px, max(12px, 100% - 332px))`, bottom: "100%" }}
+            >
+              <p className="font-pixel text-2xl text-cyan">{info.title}</p>
+              <p className="leading-snug">{typeof info.text === "function" ? info.text(content) : info.text}</p>
+              {info.open === "terminal" && (
+                <button type="button" onClick={onTerminal} className="min-h-11 font-term text-2xl text-pink hover:text-snow">
+                  &gt;_ open terminal
+                </button>
+              )}
+            </div>
+          )}
         </div>
         <span className="absolute right-8 hidden min-[1880px]:block" style={{ bottom: px(10) }}>
           <Prop name={corner} />

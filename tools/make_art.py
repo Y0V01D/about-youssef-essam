@@ -541,21 +541,6 @@ def living():
         b.r(17 - w // 2, 4 + y, w, 1, CREAM if y % 4 else CREAM2)
     b.r(6, 17, 22, 1, YEL).r(16, 18, 2, 62, STEEL2).r(9, 80, 16, 3, STEEL1).r(9, 80, 16, 1, STEEL3)
     prop("floorlamp", a.put(b.outline(), 0, 0))
-    fr = []
-    for i in range(2):  # television with a small platform game
-        a = Art(86, 60)
-        a.box(8, 0, 70, 40, STEEL1, STEEL2, INK).r(11, 3, 64, 34, BL1).r(11, 29, 64, 8, GR2).r(11, 29, 64, 1, SG2)
-        a.r(20, 9, 12, 3, BL4).r(23, 7, 6, 2, BL4).r(54, 12, 14, 3, BL4).r(38, 22, 14, 3, TAN).r(43 - i, 14, 4, 4, YEL).r(56, 25, 5, 4, GR3).r(24 + i * 3, 23 - i * 3, 4, 6, OR2).r(24 + i * 3, 21 - i * 3, 4, 2, SK2)
-        a.r(36, 40, 14, 3, INK).box(0, 42, 86, 16, TAN, SAND, BR3).box(4, 45, 24, 10, BR3, TAN).box(58, 45, 24, 10, BR3, TAN).r(31, 45, 24, 10, BR1).r(34, 50, 18, 4, STEEL2).r(36, 51, 2, 1, SG2).r(3, 58, 5, 2, BR1).r(78, 58, 5, 2, BR1)
-        fr.append(a)
-    prop("tv", *fr)
-    a = Art(46, 54)  # record player on a crate of records
-    a.box(4, 6, 38, 11, OR2, OR3, OR1).r(8, 4, 22, 3, INK).r(9, 5, 20, 1, STEEL2).r(17, 5, 4, 1, YEL).r(35, 2, 2, 5, STEEL3).r(28, 2, 8, 1, STEEL3).r(34, 11, 4, 2, CREAM)
-    a.box(1, 17, 44, 33, TAN, SAND, BR3).r(4, 20, 38, 27, BR1)
-    for i in range(12):
-        a.r(5 + i * 3, 23 + i % 3, 2, 24 - i % 3, BOOKS[i % 9])
-    a.r(3, 50, 4, 4, BR2).r(39, 50, 4, 4, BR2)
-    prop("records", a)
     a = Art(46, 48)  # armchair
     a.box(7, 2, 32, 30, GR3, SG2, GR2).box(9, 24, 28, 11, SG2, SG3, GR3).box(0, 16, 10, 24, GR3, SG2, GR2).box(36, 16, 10, 24, GR3, SG2, GR2).box(6, 34, 34, 7, GR2).r(4, 40, 3, 8, TAN).r(39, 40, 3, 8, TAN)
     a.box(16, 13, 14, 12, CREAM, None, CREAM2).r(19, 18, 8, 2, OR2)
@@ -568,125 +553,188 @@ def living():
         a.r(x0 - r + 2, y0, 2 * r - 3, 1, SG2).r(x0 - r, y0 - 3, 3, 1, GR1).r(x0 + r - 2, y0 + 3, 3, 1, GR1).r(x0 - 2, y0 - r + 1, 3, 1, SG2)
     pot(a, 13, 45, 18, 15)
     prop("monstera", a.outline())
-    a = Art(24, 66)  # guitar on a stand
-    disc(a, 12, 48, 9, OR2)
-    disc(a, 12, 37, 7, OR2)
-    a.r(5, 38, 2, 16, OR3)
-    disc(a, 12, 42, 3, INK)
-    a.r(8, 51, 8, 2, BR1).r(10, 9, 4, 30, BR3).r(9, 1, 6, 8, TAN).r(11, 9, 1, 42, CREAM2).r(4, 58, 3, 7, STEEL2).r(17, 58, 3, 7, STEEL2)
-    prop("guitar", a.outline())
 
 
-def bedroom():
-    a = Art(34, 78)  # coat stand
-    a.r(16, 2, 3, 70, TAN).r(16, 2, 1, 70, SAND).r(8, 72, 19, 3, BR3).r(6, 74, 4, 3, BR3).r(25, 74, 4, 3, BR3).r(7, 6, 20, 2, TAN).r(6, 3, 2, 5, TAN).r(27, 3, 2, 5, TAN)
-    a.r(4, 9, 10, 32, BL1).r(4, 9, 2, 32, BL2).r(9, 12, 1, 28, BL0).r(21, 9, 8, 18, OR2).r(21, 9, 2, 18, OR3).r(21, 27, 3, 6, OR1).r(12, 0, 11, 3, GR3).r(10, 3, 15, 1, GR2)
-    prop("coats", a.outline())
-    a = Art(112, 56)  # bed
-    a.box(0, 0, 8, 54, TAN, SAND, BR3).box(104, 18, 8, 36, TAN, SAND, BR3).box(6, 36, 100, 12, TAN, SAND, BR3)
-    a.box(7, 25, 98, 13, CREAM, None, CREAM2).box(10, 13, 26, 14, CREAM, None, CREAM2).box(15, 17, 24, 11, BL3, BL4, BL2)
-    a.box(36, 20, 69, 20, OR2, OR3, OR1).r(37, 21, 9, 18, OR3)
-    for x in range(52, 102, 12):
-        a.r(x, 24, 1, 15, OR1).r(x + 5, 28, 2, 2, YEL)
-    prop("bed", a)
-    a = Art(32, 50)  # bedside table, lamp and phone
-    a.glow(8, 3, 16, 14, "#6b4a5a", 8, power=0.7)
-    b = Art(32, 50)
-    for y in range(9):
-        b.r(12 - y // 2, 3 + y, 8 + y // 2 * 2, 1, CREAM if y % 3 else CREAM2)
-    b.r(15, 12, 2, 8, YEL).r(12, 19, 8, 2, SAND).r(23, 18, 5, 3, BL2).outline()
-    b.box(2, 21, 28, 22, TAN, SAND, BR3).box(5, 24, 22, 8, BR3, TAN).box(5, 33, 22, 8, BR3, TAN).r(15, 27, 3, 2, YEL).r(15, 36, 3, 2, YEL).r(4, 43, 3, 6, BR2).r(25, 43, 3, 6, BR2)
-    prop("bedside", a.put(b, 0, 0))
-    a = Art(66, 100)  # wardrobe, one door open
-    a.box(0, 0, 66, 96, TAN, SAND, BR3).box(34, 5, 28, 76, BR1, BR3).box(4, 5, 28, 76, BR3, TAN).r(27, 40, 2, 9, YEL).r(8, 10, 20, 1, TAN).r(8, 74, 20, 1, TAN)
-    a.r(36, 11, 24, 1, STEEL3)
-    for x, c, d, h in ((37, OR2, OR3, 40), (43, BL2, BL3, 46), (49, GR3, SG2, 38), (55, CREAM, None, 43)):
-        a.r(x, 13, 5, h, c).r(x, 13, 1, h, d or CREAM2).r(x + 2, 11, 1, 2, STEEL3)
-    a.r(37, 68, 10, 4, BL2).r(37, 72, 10, 4, YEL).r(37, 76, 10, 4, OR2).r(50, 74, 9, 6, STEEL2)
-    a.box(4, 83, 28, 10, BR3, TAN).box(34, 83, 28, 10, BR3, TAN).r(16, 87, 4, 2, YEL).r(46, 87, 4, 2, YEL).r(3, 96, 6, 4, BR2).r(57, 96, 6, 4, BR2)
-    prop("wardrobe", a)
-    a = Art(62, 84)  # chest of drawers with a round mirror
-    disc(a, 31, 21, 20, TAN)
-    disc(a, 31, 21, 17, BL3)
-    for t in range(14):
-        a.r(22 + t, 26 - t, 4, 1, BL4).r(31 + t, 28 - t, 2, 1, BL4)
-    a.r(7, 32, 5, 9, OR3).r(8, 29, 3, 3, YEL).r(49, 34, 8, 7, SG2).outline()
-    a.box(0, 41, 62, 4, SAND, CREAM2, TAN).box(2, 44, 58, 34, TAN, SAND, BR3)
-    for y in (47, 57, 67):
-        for x in (5, 32):
-            a.box(x, y, 25, 9, BR3, TAN).r(x + 10, y + 4, 5, 2, YEL)
-    a.r(5, 78, 4, 6, BR2).r(53, 78, 4, 6, BR2)
-    prop("dresser", a)
+def stations():
+    """Work objects on the floors. Visitors click them (src/world/stations.ts)."""
+    lit = (SG2, YEL, BL3)
     fr = []
-    for i in range(2):  # standing fan
-        a = Art(34, 72)
-        a.r(16, 32, 2, 33, STEEL3).r(9, 65, 16, 3, CREAM).r(7, 68, 20, 3, CREAM2)
-        disc(a, 16, 17, 16, STEEL3)
-        disc(a, 16, 17, 14, BL0)
-        for t in range(4, 13):
-            if i:
-                a.r(15 + t * 0.7, 15 + t * 0.7, 4, 4, BL3).r(15 - t * 0.7, 15 - t * 0.7, 4, 4, BL3).r(15 + t * 0.7, 15 - t * 0.7, 4, 4, BL2).r(15 - t * 0.7, 15 + t * 0.7, 4, 4, BL2)
-            else:
-                a.r(15 + t, 15, 3, 4, BL3).r(16 - t, 15, 3, 4, BL3).r(14, 16 + t, 4, 3, BL2).r(14, 17 - t, 4, 3, BL2)
-        disc(a, 16, 17, 3, OR2)
+    for i in range(2):  # street kiosk with a map
+        a = Art(40, 84)
+        a.box(2, 0, 36, 60, BL1, BL2, BL0).r(6, 4, 28, 40, BL4).r(6, 14, 28, 5, CREAM).r(16, 4, 5, 40, CREAM).r(6, 32, 28, 4, CREAM).r(24, 20, 10, 11, SG3).r(6, 20, 9, 11, SG3).r(8, 6, 6, 6, CREAM2).r(18, 15, 1, 18, OR2).r(18, 33, 10, 1, OR2)
+        disc(a, 27, 24 - i * 2, 5, OR2)
+        disc(a, 27, 24 - i * 2, 2, CREAM)
+        a.r(26, 29 - i * 2, 3, 3, OR2).r(27, 32 - i * 2, 1, 1, OR2).r(8, 48, 24, 3, YEL).r(8, 53, 15, 2, STEEL3).box(13, 59, 14, 21, STEEL1, STEEL2).box(6, 79, 28, 5, STEEL2, STEEL3)
+        fr.append(a)
+    prop("kiosk", *fr)
+    a = Art(48, 72)  # document cabinet, one drawer open
+    for x, c in ((8, GR3), (18, BL2), (28, OR2)):
+        a.box(x, 0, 12, 16, c, None, None).r(x + 3, 4, 6, 5, YEL).r(x + 3, 11, 6, 1, CREAM)
+    a.box(3, 12, 42, 58, STEEL2, STEEL3, STEEL1)
+    for y in (31, 50):
+        a.box(6, y, 36, 17, STEEL3, CREAM2, STEEL2).box(17, y + 4, 14, 5, CREAM, None, None).r(20, y + 11, 8, 2, STEEL1)
+    a.box(0, 13, 48, 16, STEEL3, CREAM, STEEL2).box(17, 17, 14, 5, CREAM, None, None).r(20, 24, 8, 2, STEEL1).r(6, 69, 5, 3, BR1).r(37, 69, 5, 3, BR1)
+    prop("cabinet", a)
+    fr = []
+    for i in range(2):  # reminder bell on a post
+        a = Art(36, 76)
+        a.r(16, 26, 4, 44, STEEL2).r(17, 26, 1, 44, STEEL3).r(9, 70, 18, 4, STEEL1).r(9, 70, 18, 1, STEEL3)
+        x = 17 + (i * 2 - 1)
+        disc(a, x, 11, 8, YEL)
+        a.r(x - 8, 11, 17, 8, YEL).r(x - 10, 19, 21, 3, YEL).r(x - 10, 21, 21, 1, SAND).r(x - 5, 6, 3, 9, CREAM).r(x - 1, 0, 3, 3, YEL).r(x - 2 + i * 2, 22, 4, 3, SAND)
+        disc(a, 28, 6, 5, OR2)
+        a.r(28, 3, 1, 5, CREAM).r(27, 4, 1, 1, CREAM).box(10, 38, 16, 12, CREAM, None, CREAM2).r(13, 42, 10, 1, STEEL2).r(13, 45, 6, 1, OR2)
         fr.append(a.outline())
-    prop("fan", *fr)
-    a = Art(34, 42)  # laundry basket
-    a.r(5, 4, 11, 8, BL2).r(5, 4, 11, 2, BL3).r(15, 1, 12, 10, OR2).r(15, 1, 12, 2, OR3).r(24, 6, 7, 6, CREAM).r(2, 14, 4, 11, BL2)
-    a.r(3, 11, 28, 3, CREAM).outline().box(4, 13, 26, 27, SAND, CREAM2, TAN)
-    for y in range(17, 38, 5):
-        for x in range(8, 28, 5):
-            a.r(x, y, 2, 3, BR3)
-    a.r(2, 13, 3, 12, BL2).r(2, 13, 1, 12, BL3)
-    prop("laundry", a)
+    prop("alarm", *fr)
+    fr = []
+    for i in range(2):  # release desk with the big button
+        a = Art(60, 58)
+        a.box(4, 22, 52, 34, STEEL1, STEEL2).box(0, 16, 60, 9, STEEL2, STEEL3, STEEL1).box(10, 12, 24, 5, YEL, CREAM, SAND).box(13, 5 + i, 18, 8 - i, OR2, OR3, OR1)
+        a.box(39, 0, 18, 17, INK, STEEL2)
+        for k in range(4):
+            a.r(42 + k * 3, 12 - k * 2 - i * (k == 3), 2, 2 + k * 2 + i * (k == 3), SG2)
+        a.box(9, 29, 42, 20, BL0, None, None).r(13, 33, 16, 3, CREAM).r(13, 39, 34, 3, BL2).r(13, 39, 24 + i * 8, 3, SG2).r(13, 44, 20, 1, STEEL3)
+        fr.append(a)
+    prop("launch", *fr)
+    fr = []
+    for i in range(2):  # board with branches that split and join
+        a = Art(64, 80)
+        a.r(10, 0, 3, 78, STEEL3).r(51, 0, 3, 78, STEEL3).r(4, 76, 15, 3, STEEL2).r(45, 76, 15, 3, STEEL2).outline().box(0, 5, 64, 48, BL0, BL1, INK)
+        a.r(7, 34, 50, 2, OR2).r(24, 20, 22, 2, BL3)
+        for t in range(7):
+            a.r(16 + t, 33 - t * 2, 2, 3, BL3).r(46 + t, 20 + t * 2, 2, 3, BL3)
+        a.r(30, 44, 22, 2, SG2)
+        for t in range(5):
+            a.r(26 + t, 36 + t * 2, 2, 2, SG2)
+        for x, y, c in ((9, 34, OR3), (22, 34, OR3), (30, 20, BL4), (41, 20, BL4), (54, 34, OR3), (38, 44, SG3), (50, 44, SG3 if i else SG2)):
+            disc(a, x, y + 1, 3, INK)
+            disc(a, x, y + 1, 2, c)
+        a.r(6, 10, 18, 2, CREAM).r(6, 14, 11, 1, STEEL3)
+        fr.append(a)
+    prop("branches", *fr)
+    fr = []
+    for i in range(2):  # coffee machine on a small cupboard
+        a = Art(42, 76)
+        a.r(18 + i, 2, 1, 4, CREAM2).r(22 - i, 0, 1, 5, CREAM2)
+        a.box(5, 7, 32, 32, OR2, OR3, OR1).r(9, 11, 24, 6, INK).r(11, 13, 4, 2, SG2).r(17, 13, 4, 2, YEL).r(9, 20, 24, 15, BR1).r(19, 20, 4, 4, STEEL3).r(20, 24, 1, 4 + i, BR3).r(16, 28, 9, 7, CREAM).r(25, 30, 2, 3, CREAM).r(16, 28, 9, 1, BR3)
+        a.box(0, 38, 42, 5, TAN, SAND, BR3).box(2, 42, 38, 32, BR3, TAN, BR2).box(5, 46, 15, 24, BR2, BR3).box(22, 46, 15, 24, BR2, BR3).r(17, 57, 1, 4, YEL).r(24, 57, 1, 4, YEL)
+        fr.append(a)
+    prop("coffee", *fr)
+    fr = []
+    for i in range(2):  # sprint board on wheels
+        a = Art(84, 84)
+        a.r(8, 0, 3, 78, STEEL3).r(73, 0, 3, 78, STEEL3).r(3, 76, 14, 3, STEEL2).r(67, 76, 14, 3, STEEL2).r(4, 79, 4, 3, INK).r(12, 79, 4, 3, INK).r(68, 79, 4, 3, INK).r(76, 79, 4, 3, INK).outline().box(0, 4, 84, 56, CREAM, None, CREAM2)
+        for x, c in ((4, OR2), (31, YEL), (58, SG2)):
+            a.r(x, 8, 22, 3, c)
+        a.r(28, 8, 1, 48, CREAM2).r(55, 8, 1, 48, CREAM2)
+        for x, y, c in ((5, 15, OR3), (16, 15, YEL), (5, 28, BL3), (32 + i, 15 - i, BL3), (59, 15, SG3), (70, 15, OR3), (59, 28, SG3), (70, 28, YEL), (59, 41, BL3)):
+            a.r(x, y, 9, 10, c).r(x + 2, y + 3, 5, 1, STEEL2).r(x + 2, y + 6, 3, 1, STEEL2)
+        a.box(20, 60, 44, 4, STEEL3, CREAM, STEEL2).r(26, 58, 8, 2, OR2).r(37, 58, 8, 2, BL2)
+        fr.append(a)
+    prop("kanban", *fr)
+    a = Art(104, 60)  # meeting table with laptops
+    for x in (12, 74):
+        a.box(x, 8, 20, 26, BL1, BL2, BL0).r(x + 9, 33, 3, 20, STEEL1).r(x + 3, 52, 15, 3, STEEL1)
+    for x, c in ((22, SG2), (56, OR2)):
+        a.box(x, 10, 26, 17, STEEL1, STEEL3).r(x + 3, 13, 20, 11, BL0).r(x + 5, 15, 8, 1, c).r(x + 5, 18, 13, 1, BL3).r(x + 5, 21, 6, 1, YEL)
+    a.r(50, 20, 5, 7, CREAM).r(50, 20, 5, 1, BR3)
+    a.box(4, 26, 96, 6, TAN, SAND, BR3).box(10, 31, 5, 27, BR3, TAN).box(89, 31, 5, 27, BR3, TAN)
+    prop("meeting", a)
+    fr = []
+    for i in range(4):  # build line: code goes in, a checked app comes out
+        a = Art(100, 62)
+        x = 2 + i * 6
+        a.box(0, 38, 100, 8, STEEL1, STEEL3)
+        for k in range(12):
+            a.r(3 + k * 8 + i * 2, 41, 3, 2, STEEL3)
+        a.box(x, 26, 14, 12, YEL, CREAM, SAND).r(x + 3, 30, 2, 1, INK).r(x + 2, 31, 1, 2, INK).r(x + 3, 33, 2, 1, INK).r(x + 9, 30, 2, 1, INK).r(x + 11, 31, 1, 2, INK).r(x + 9, 33, 2, 1, INK)
+        x = 68 + i * 5
+        a.box(x, 21, 11, 17, INK, STEEL2).r(x + 2, 23, 7, 12, SG2).r(x + 3, 29, 1, 1, CREAM).r(x + 4, 30, 1, 1, CREAM).r(x + 5, 29, 1, 1, CREAM).r(x + 6, 28, 1, 1, CREAM)
+        a.box(30, 4, 40, 34, OR2, OR3, OR1).r(35, 9, 22, 12, INK).r(37, 11, 10 + i * 2, 2, SG2).r(37, 15, 14, 1, BL3).r(37, 18, 9, 1, BL3)
+        for k in range(3):
+            a.r(60, 9 + k * 5, 4, 3, lit[k] if (i + k) % 2 else STEEL1)
+        a.r(30, 26, 3, 12, INK).r(67, 26, 3, 12, INK).r(37, 26, 26, 8, OR1)
+        for k in range(4):
+            a.r(39 + k * 6, 27, 3, 6, YEL)
+        a.box(8, 45, 6, 16, STEEL2, STEEL3).box(47, 45, 6, 16, STEEL2, STEEL3).box(86, 45, 6, 16, STEEL2, STEEL3)
+        fr.append(a)
+    prop("pipeline", *fr)
+    fr = []
+    for i in range(3):  # server rack
+        a = Art(44, 92)
+        a.box(1, 0, 42, 90, STEEL1, STEEL2, INK).r(5, 4, 34, 80, INK)
+        for k in range(7):
+            y = 6 + k * 11
+            a.r(6, y, 32, 9, BL0 if k % 3 else "#3a2a5c").r(6, y, 32, 1, BL1)
+            for q in range(3):
+                a.r(9 + q * 4, y + 4, 2, 2, lit[q] if (k * 2 + q + i) % 3 else STEEL1)
+            for q in range(4):
+                a.r(24 + q * 3, y + 3, 1, 4, STEEL2)
+        a.r(5, 89, 6, 3, INK).r(33, 89, 6, 3, INK)
+        fr.append(a)
+    prop("rack", *fr)
+    fr = []
+    for i in range(4):  # event in, state out
+        a = Art(76, 70)
+        a.box(16, 8, 44, 38, STEEL1, STEEL2).r(20, 12, 36, 30, "#12304a").r(20, 12, 36, 2, BL2)
+        y = (24, 20, 18, 20)[i]
+        for t in range(6):
+            a.r(38 - t * 2, y - 1 + t, t * 4 + 1, 1, SG3)
+        a.r(28, y + 5, 10, 11, SG2).r(39, y + 5, 10, 11, SG1).r(38, y + 5, 1, 11, INK)
+        a.box(0, 26, 17, 10, STEEL2, STEEL3).box(59, 26, 17, 10, STEEL2, STEEL3)
+        a.box(1 + i * 2, 17, 8, 8, OR2, OR3, OR1).box(60 + i * 2, 17, 8, 8, SG2, SG3, SG1)
+        a.r(22, 3, 4, 5, lit[i % 3]).r(30, 3, 4, 5, lit[(i + 1) % 3]).r(38, 3, 4, 5, lit[(i + 2) % 3])
+        table(a, 6, 45, 64, 24)
+        fr.append(a)
+    prop("blocs", *fr)
+    a = Art(80, 80)  # presentation screen: an app in layers
+    a.r(38, 52, 4, 20, STEEL2).r(24, 72, 32, 4, STEEL1).r(24, 72, 32, 1, STEEL3).outline().box(0, 2, 80, 52, INK, STEEL2)
+    a.r(4, 6, 72, 44, BL0)
+    for y, c, hi, w in ((9, BL2, BL3, 48), (22, YEL, CREAM, 48), (35, SG2, SG3, 48)):
+        a.r(9, y, w, 10, c).r(9, y, w, 1, hi).r(13, y + 4, 18, 2, INK).r(63, y + 3, 8, 1, CREAM).r(63, y + 6, 5, 1, STEEL3)
+    for y in (19, 32):
+        a.r(32, y, 2, 3, CREAM).r(30, y + 1, 6, 1, CREAM)
+    prop("layers", a)
+    fr = []
+    for i in range(2):  # switchboard between an app and a server
+        a = Art(72, 74)
+        a.box(4, 2, 64, 46, BR2, BR3, BR1).r(8, 6, 56, 38, STEEL1)
+        for y in range(3):
+            for x in range(6):
+                a.r(12 + x * 9, 10 + y * 11, 4, 4, INK).r(12 + x * 9, 15 + y * 11, 4, 1, lit[(x + y + i) % 3] if (x + y) % 2 else STEEL2)
+        for x0, y0, x1, y1, c in ((13, 12, 32, 34, OR2), (31, 12, 50, 23, SG2), (59, 12, 41, 34, YEL)):
+            for t in range(41):
+                t /= 40
+                a.r(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + 12 * math.sin(math.pi * t), 2, 2, c)
+        table(a, 0, 48, 72, 25)
+        a.r(14, 44, 10, 4, CREAM).r(46, 45, 12, 3, BL2)
+        fr.append(a)
+    prop("api", *fr)
+    a = Art(44, 64)  # globe with speech bubbles
+    disc(a, 22, 24, 15, BL2)
+    a.r(12, 15, 10, 6, SG2).r(15, 21, 6, 5, SG2).r(24, 18, 9, 9, SG2).r(27, 27, 4, 5, SG2).r(13, 31, 6, 3, SG2).r(11, 13, 4, 2, BL3)
+    for t in range(-60, 100, 3):
+        k = math.radians(t)
+        a.r(22 + 19 * math.cos(k), 24 + 19 * math.sin(k), 2, 2, TAN)
+    a.r(21, 43, 3, 13, TAN).r(12, 56, 21, 4, BR3).r(12, 56, 21, 1, TAN).outline()
+    a.box(0, 1, 15, 11, CREAM, None, CREAM2).r(3, 4, 9, 1, OR2).r(3, 7, 6, 1, OR2).box(28, 0, 16, 11, YEL, None, SAND).r(31, 3, 9, 1, INK).r(34, 6, 6, 1, INK)
+    prop("globe", a)
+    a = Art(56, 82)  # signpost
+    a.r(26, 0, 4, 78, BR3).r(27, 0, 1, 78, TAN).r(19, 77, 18, 4, BR2)
+    for y, x, c, way in ((6, 10, OR2, 1), (22, 4, BL2, -1), (38, 10, SG2, 1)):
+        a.r(x, y, 38, 11, c).r(x + 5, y + 5, 20, 2, CREAM)
+        for t in range(5):
+            a.r(x + 38 + t if way > 0 else x - 1 - t, y + t, 1, 11 - 2 * t, c)
+    prop("signpost", a.outline())
 
 
 def lab():
-    fr = []
-    for i in range(2):  # arcade cabinet
-        a = Art(44, 90)
-        a.box(2, 0, 40, 88, BL1, BL2, BL0).box(4, 3, 36, 11, OR2, OR3, OR1).r(9, 7, 4, 3, CREAM).r(15, 7, 4, 3, YEL).r(21, 7, 4, 3, CREAM).r(27, 7, 4, 3, YEL)
-        a.box(5, 17, 34, 28, INK, STEEL2).r(8, 20, 28, 22, "#121a33")
-        for y in range(3):
-            for x in range(4):
-                a.r(10 + x * 6 + i, 22 + y * 4, 3, 2, (OR2, YEL, SG2)[y])
-        a.r(20 - i * 4, 38, 5, 2, BL3).r(22 - i * 4, 34 - i * 3, 1, 2, CREAM)
-        a.box(0, 47, 44, 12, STEEL1, STEEL3).r(9, 45, 2, 7, STEEL3).r(8, 43, 4, 4, OR2).r(24, 51, 4, 3, OR2).r(30, 51, 4, 3, YEL).r(36, 51, 3, 3, SG2)
-        a.r(14, 66, 6, 10, INK).r(24, 66, 6, 10, INK).r(16, 68, 2, 3, YEL).r(26, 68, 2, 3, YEL)
-        fr.append(a)
-    prop("arcade", *fr)
-    fr = []
-    for i in range(4):  # 3D printer
-        a = Art(50, 72)
-        a.box(3, 0, 44, 40, STEEL1, STEEL2).r(7, 4, 36, 31, "#1c2340").r(7, 9, 36, 2, STEEL3)
-        x = (12, 20, 28, 20)[i]
-        a.r(x, 7, 7, 7, OR2).r(x + 3, 14, 1, 3, YEL).r(12, 32, 26, 2, STEEL3).r(20, 18, 11, 14, SG2).r(20, 18, 3, 14, SG3).r(23, 17, 5, 1, SG3).r(23, 24, 5, 8, "#1c2340").r(39, 36, 3, 2, SG2)
-        table(a, 0, 40, 50, 30)
-        a.r(10, 58, 30, 3, BR3)
-        disc(a, 19, 53, 4, BL2)
-        disc(a, 30, 53, 4, OR2)
-        a.r(19, 53, 1, 1, INK).r(30, 53, 1, 1, INK)
-        fr.append(a)
-    prop("maker", *fr)
-    a = Art(56, 50)  # parcels
-    for x, y, w, h in ((2, 24, 28, 24), (28, 20, 26, 28), (10, 2, 26, 22)):
-        a.box(x, y, w, h, SAND, CREAM2, TAN).r(x + w // 2 - 2, y + 1, 4, h - 2, TAN).r(x + 3, y + h - 7, 6, 3, CREAM)
-    prop("parcels", a)
     a = Art(52, 78)  # easel with app wireframes
     a.r(10, 0, 3, 76, TAN).r(39, 0, 3, 76, TAN).r(24, 48, 3, 26, BR3).outline().box(1, 6, 50, 42, CREAM, None, CREAM2).box(0, 47, 52, 5, TAN, SAND, BR3)
     for x, c in ((5, BL2), (20, OR2), (35, SG2)):
         a.box(x, 11, 12, 30, "#ffffff", None, None, STEEL1).r(x + 2, 13, 8, 5, c).r(x + 2, 20, 8, 1, STEEL3).r(x + 2, 23, 6, 1, STEEL3).r(x + 2, 26, 8, 4, CREAM2).r(x + 2, 36, 8, 2, c)
     a.r(17, 25, 3, 1, INK).r(32, 25, 3, 1, INK)
     prop("easel", a)
-    a = Art(24, 54)  # speaker
-    a.box(1, 0, 22, 52, BR2, BR3, BR1)
-    disc(a, 12, 14, 6, INK)
-    disc(a, 12, 14, 4, STEEL2)
-    disc(a, 12, 14, 1, OR2)
-    disc(a, 12, 35, 8, INK)
-    disc(a, 12, 35, 6, STEEL2)
-    disc(a, 12, 35, 2, OR2)
-    prop("speaker", a)
     a = Art(72, 52)  # table of test phones
     for x, c, h in ((7, BL2, 19), (22, OR2, 17), (36, SG2, 19), (50, YEL, 16)):
         a.box(x, 22 - h, 12, h, INK).r(x + 2, 24 - h, 8, h - 5, c).r(x + 3, 26 - h, 5, 2, CREAM).r(x + 3, 30 - h, 6, 1, CREAM).r(x + 3, 32 - h, 4, 1, CREAM)
@@ -702,66 +750,6 @@ def lab():
             a.r(x, 41, 3, 3, STEEL3)
         fr.append(a.outline())
     prop("robot", *fr)
-
-
-def kitchen():
-    a = Art(44, 92)  # fridge
-    a.box(1, 0, 42, 90, SG2, SG3, SG1).r(2, 32, 40, 2, INK).r(5, 14, 2, 13, CREAM).r(5, 40, 2, 20, CREAM).r(5, 90, 6, 2, INK).r(33, 90, 6, 2, INK)
-    a.box(16, 42, 12, 14, CREAM).r(18, 45, 7, 1, STEEL2).r(18, 48, 5, 1, STEEL2).r(21, 41, 2, 2, OR2).r(30, 8, 5, 4, YEL).r(24, 14, 4, 4, OR2).r(33, 18, 4, 3, BL2).box(28, 62, 10, 9, BL3).r(32, 61, 2, 2, YEL)
-    prop("fridge", a)
-    fr = []
-    for i in range(2):  # cooker with a pot on
-        a = Art(48, 78)
-        a.r(13, 13 - i * 2, 2, 5, CREAM2).r(18, 9 + i * 2, 2, 5, CREAM2)
-        b = Art(48, 78)
-        b.r(8, 22, 17, 8, OR2).r(8, 22, 3, 8, OR3).r(7, 20, 19, 2, OR3).r(15, 18, 3, 2, INK).r(5, 23, 3, 2, OR1).r(25, 23, 3, 2, OR1).r(31, 25, 11, 5, STEEL1).r(42, 25, 6, 2, BR3)
-        a.put(b.outline(), 0, 0).box(1, 30, 46, 46, CREAM, None, CREAM2).r(2, 31, 44, 3, STEEL1)
-        for x in (7, 14, 31, 38):
-            a.r(x, 36, 4, 4, STEEL2).r(x + 1, 36, 1, 2, CREAM)
-        a.box(6, 44, 36, 24, STEEL1, STEEL2).r(9, 49, 30, 15, "#4a2230").r(9, 60, 30, 4, "#8a3a35").r(11, 51, 6, 1, STEEL3).r(8, 46, 32, 1, STEEL3)
-        fr.append(a)
-    prop("cooker", *fr)
-    a = Art(108, 72)  # worktop with a sink, fruit and a kettle
-    a.r(26, 8, 2, 18, STEEL3).r(26, 8, 12, 2, STEEL3).r(36, 10, 2, 4, STEEL3).r(4, 14, 11, 12, OR2).r(4, 14, 3, 12, OR3).r(15, 16, 3, 7, INK).r(7, 12, 5, 2, INK)
-    a.r(56, 19, 20, 7, BL2).r(58, 14, 6, 6, OR2).r(64, 12, 6, 7, YEL).r(69, 15, 6, 5, SG2).r(84, 11, 9, 15, BR3).r(86, 5, 2, 8, STEEL3).r(89, 3, 2, 10, TAN).r(91, 6, 1, 6, STEEL3).outline()
-    a.box(0, 26, 108, 6, TAN, SAND, BR3).r(22, 27, 24, 3, STEEL2).box(2, 31, 104, 39, CREAM, None, CREAM2)
-    for x in (5, 31, 57, 82):
-        a.box(x, 35, 23, 31, BL2, BL3, BL1).r(x + 9, 39, 6, 2, CREAM)
-    prop("worktop", a)
-    fr = []
-    for i in range(4):  # washing machine
-        a = Art(44, 56)
-        a.box(1, 0, 42, 54, CREAM, None, CREAM2).r(2, 9, 40, 1, CREAM2).r(5, 3, 12, 4, STEEL3).r(31, 3, 4, 4, STEEL2).r(37, 4, 2, 2, SG2)
-        disc(a, 22, 31, 16, STEEL2)
-        disc(a, 22, 31, 13, INK)
-        disc(a, 22, 31, 11, BL1)
-        for k, c in enumerate((OR2, YEL, CREAM, SG2)):
-            t = i * 0.8 + k * 1.57
-            a.r(20 + 6 * math.cos(t), 29 + 6 * math.sin(t), 6, 5, c)
-        a.r(14, 24, 3, 5, BL3).r(4, 54, 5, 2, INK).r(35, 54, 5, 2, INK)
-        fr.append(a)
-    prop("washer", *fr)
-    a = Art(92, 54)  # breakfast table and stools
-    for x, c in ((2, OR2), (74, SG2)):
-        a.box(x, 26, 16, 5, c, CREAM).r(x + 2, 31, 2, 21, TAN).r(x + 12, 31, 2, 21, TAN).r(x + 3, 41, 10, 2, BR3)
-    a.r(33, 4, 9, 12, BL3).r(35, 0, 2, 5, GR3).r(39, 1, 2, 4, OR2).r(34, 1, 2, 2, YEL).r(50, 12, 16, 4, CREAM).r(53, 8, 10, 4, SAND).outline()
-    table(a, 22, 16, 48, 36)
-    prop("breakfast", a)
-    a = Art(80, 52)  # bicycle
-    for x in (17, 62):
-        for t in range(120):
-            a.r(x + 15 * math.cos(t / 19), 35 + 15 * math.sin(t / 19), 2, 2, STEEL2)
-        for t in range(12):
-            a.r(x, 35 - 14 + t * 2.4, 1, 1, STEEL3).r(x - 14 + t * 2.4, 35, 1, 1, STEEL3)
-    for x0, y0, x1, y1 in ((17, 35, 30, 16), (30, 16, 38, 36), (38, 36, 17, 35), (30, 16, 55, 14), (38, 36, 55, 14), (53, 8, 62, 35)):
-        for t in range(50):
-            a.r(x0 + (x1 - x0) * t / 50, y0 + (y1 - y0) * t / 50, 2, 2, OR2)
-    a.r(25, 9, 12, 3, BR3).r(30, 11, 2, 6, STEEL3).r(48, 6, 9, 2, STEEL3).r(46, 6, 4, 3, BR3).r(56, 12, 13, 9, TAN).r(56, 14, 13, 1, SAND).r(56, 18, 13, 1, SAND)
-    disc(a, 38, 36, 3, STEEL3)
-    prop("bicycle", a.outline())
-    a = Art(24, 38)  # pedal bin
-    a.box(2, 5, 20, 31, STEEL3, CREAM, STEEL2).box(0, 1, 24, 6, STEEL2, STEEL3).r(8, 35, 8, 3, INK).r(6, 10, 2, 20, CREAM)
-    prop("bin", a)
 
 
 def picture(i):
@@ -875,14 +863,6 @@ def walls():
     b = Art(48, 36)
     b.r(8, 6, 3, 14, TAN).r(5, 5, 9, 5, STEEL3).r(19, 6, 3, 12, STEEL3).r(18, 18, 5, 9, OR2).r(29, 6, 3, 18, STEEL3).r(27, 5, 7, 3, STEEL3).r(27, 23, 7, 4, STEEL3).r(39, 6, 4, 9, YEL).r(40, 15, 2, 12, STEEL3)
     prop("pegs", a.put(b.outline(), 0, 0))
-    a = Art(54, 38)  # pans on a rail
-    a.r(0, 3, 54, 2, STEEL3).r(0, 5, 54, 1, STEEL1)
-    b = Art(54, 38)
-    for x, r, c, l in ((9, 7, STEEL2, 12), (27, 8, OR2, 14), (45, 6, TAN, 11)):
-        b.r(x, 5, 2, l, STEEL1 if c != OR2 else BR3)
-        disc(b, x, 5 + l + r - 2, r, c)
-        disc(b, x, 5 + l + r - 2, r - 2, STEEL1 if c == STEEL2 else OR1 if c == OR2 else BR3)
-    prop("pans", a.put(b.outline(), 0, 0))
     a = Art(44, 36)  # chalk board with a cup
     a.box(0, 0, 44, 36, GR1, TAN, TAN, BR2).r(3, 3, 38, 30, GR0).r(8, 16, 14, 11, CREAM2).r(10, 18, 10, 7, GR0).r(22, 18, 3, 6, CREAM2).r(11, 8, 1, 5, CREAM2).r(15, 7, 1, 6, CREAM2).r(19, 8, 1, 5, CREAM2)
     for y, w in ((9, 11), (14, 8), (19, 10), (24, 7)):
@@ -912,20 +892,28 @@ def walls():
 
 
 def loose():
-    a = Art(44, 14)  # skateboard
-    a.r(3, 4, 38, 3, OR2).r(1, 2, 4, 3, OR2).r(39, 2, 4, 3, OR2).r(3, 4, 38, 1, OR3)
-    for x in (9, 31):
-        a.r(x, 8, 5, 5, CREAM).r(x + 2, 10, 1, 1, INK)
-    prop("skateboard", a.outline())
-    a = Art(18, 18)  # football
-    disc(a, 8, 8, 7, CREAM)
-    a.r(6, 6, 5, 4, INK).r(8, 1, 2, 2, INK).r(1, 7, 2, 3, INK).r(14, 7, 2, 3, INK).r(4, 13, 3, 2, INK).r(11, 13, 3, 2, INK)
-    prop("ball", a.outline())
-    a = Art(50, 18)  # games console and pads
-    a.box(12, 2, 26, 9, CREAM, None, CREAM2).r(15, 5, 9, 2, STEEL1).r(32, 5, 3, 2, SG2)
-    for x, c in ((1, OR2), (34, BL2)):
-        a.box(x, 9, 15, 8, c).r(x + 3, 12, 3, 1, CREAM).r(x + 4, 11, 1, 3, CREAM).r(x + 10, 12, 2, 2, YEL)
-    prop("console", a)
+    a = Art(24, 38)  # pedal bin
+    a.box(2, 5, 20, 31, STEEL3, CREAM, STEEL2).box(0, 1, 24, 6, STEEL2, STEEL3).r(8, 35, 8, 3, INK).r(6, 10, 2, 20, CREAM)
+    prop("bin", a)
+    a = Art(52, 16)  # mechanical keyboard
+    a.box(0, 2, 52, 14, STEEL1, STEEL2)
+    for y in range(3):
+        for x in range(11):
+            a.r(3 + x * 4 + y, 5 + y * 3, 3, 2, OR2 if (x, y) == (0, 0) else BL3 if (x, y) == (10, 2) else CREAM2)
+    prop("keyboard", a)
+    a = Art(32, 22)  # headset
+    for t in range(60):
+        k = math.pi * (1 + t / 59)
+        a.r(15 + 11 * math.cos(k), 13 + 11 * math.sin(k), 2, 2, STEEL2)
+    a.r(2, 11, 7, 9, OR2).r(23, 11, 7, 9, OR2).r(2, 11, 2, 9, OR3).r(8, 18, 9, 1, STEEL3).r(16, 17, 3, 3, INK)
+    prop("headset", a.outline())
+    a = Art(34, 14)  # coiled cable
+    for r in (9, 7, 5):
+        for t in range(80):
+            k = t / 80 * 6.283
+            a.r(13 + r * 1.2 * math.cos(k), 6 + r * 0.6 * math.sin(k), 1, 1, BL3 if r != 7 else BL2)
+    a.r(24, 8, 6, 1, BL3).r(28, 7, 4, 3, CREAM2)
+    prop("cables", a.outline())
     a = Art(34, 24)  # rucksack
     a.box(4, 3, 26, 20, BL2, BL3, BL1).r(12, 0, 10, 4, INK).r(14, 2, 6, 2, BL1).box(8, 12, 18, 9, BL1, BL2).r(16, 13, 3, 2, YEL)
     prop("rucksack", a)
@@ -1198,7 +1186,7 @@ def furniture():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (surfaces, outdoors, furniture, decor, living, bedroom, lab, kitchen, walls, loose, garden, life, projects, sign):
+    for f in (surfaces, outdoors, furniture, decor, living, stations, lab, walls, loose, garden, life, projects, sign):
         f()
     with open(os.path.join(os.path.dirname(__file__), "../src/world/props.json"), "w") as out:
         json.dump(PROPS, out)

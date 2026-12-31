@@ -16,6 +16,7 @@ import HeroTravel, { type HeroPlace } from "./world/HeroTravel";
 import Panel from "./world/Panel";
 import Room, { type Target } from "./world/Room";
 import Prop from "./world/Prop";
+import Station from "./world/Station";
 import Sprite from "./world/Sprite";
 import Terminal from "./world/Terminal";
 import { cairoTime, TIMES } from "./world/time";
@@ -62,22 +63,22 @@ export default function App() {
             tall={90}
             beside={["flow", "neon"]}
             deal={10}
-            corner="skateboard"
+            corner="monstera"
+            onTerminal={() => setOpen("terminal")}
             props={
               <>
-                <div>
+                <Station name="computer">
                   <Sprite name="computer" w={56} h={40} frames={10} fps={2.5} style={{ marginLeft: px(14) }} />
                   <Sprite name="desk" w={84} h={44} />
-                </div>
-                <Prop name="arcade" />
+                </Station>
+                <Station name="kiosk" />
+                <Station name="phones" />
+                <Station name="cabinet" />
+                <Station name="alarm" />
+                <Station name="launch" />
+                <Station name="easel" />
+                <Station name="robot" />
                 <Sprite name="plant" w={30} h={52} />
-                <Prop name="maker" />
-                <Prop name="easel" />
-                <Prop name="phones" />
-                <Prop name="robot" />
-                <Prop name="parcels" />
-                <Prop name="speaker" />
-                <Prop name="guitar" />
                 <Prop name="floorlamp" />
               </>
             }
@@ -92,18 +93,22 @@ export default function App() {
             beside={["wall-art-19", "ledge-9"]}
             deal={0}
             corner="rucksack"
+            onTerminal={() => setOpen("terminal")}
             props={
               <>
-                <Sprite name="bookshelf" w={48} h={118} frames={2} />
-                <Sprite name="cat-sleep" w={34} h={18} frames={2} fps={1} />
-                <Prop name="floorlamp" />
+                <Station name="bookshelf">
+                  <Sprite name="bookshelf" w={48} h={118} frames={2} />
+                </Station>
+                <Station name="cat">
+                  <Sprite name="cat-sleep" w={34} h={18} frames={2} fps={1} />
+                </Station>
+                <Station name="branches" />
                 <Prop name="sofa" />
-                <Prop name="tv" />
+                <Station name="coffee" />
+                <Prop name="floorlamp" />
                 <Prop name="armchair" />
                 <Prop name="monstera" />
-                <Prop name="records" />
-                <Prop name="guitar" />
-                <Prop name="speaker" />
+                <Sprite name="plant" w={30} h={52} />
               </>
             }
           >
@@ -116,20 +121,20 @@ export default function App() {
             tall={112}
             beside={["calendar", "cork"]}
             deal={5}
-            corner="laundry"
+            corner="bin"
+            onTerminal={() => setOpen("terminal")}
             props={
               <>
-                <Sprite name="workspace" w={54} h={112} frames={2} />
-                <Prop name="bed" />
-                <Prop name="bedside" />
-                <Prop name="wardrobe" />
-                <Prop name="dresser" />
-                <Prop name="fan" />
-                <Prop name="laundry" />
-                <Prop name="coats" />
+                <Station name="workspace">
+                  <Sprite name="workspace" w={54} h={112} frames={2} />
+                </Station>
+                <Station name="kanban" />
+                <Station name="pipeline" />
+                <Station name="meeting" />
+                <Station name="rack" />
                 <Prop name="monstera" />
                 <Prop name="floorlamp" />
-                <Prop name="parcels" />
+                <Sprite name="plant" w={30} h={52} />
               </>
             }
           >
@@ -140,21 +145,26 @@ export default function App() {
             title="Technical skills"
             wall="tiles"
             tall={92}
-            beside={["pans", "chalk"]}
+            beside={["pegs", "chalk"]}
             deal={18}
-            corner="ball"
+            corner="coffee"
+            onTerminal={() => setOpen("terminal")}
             props={
               <>
-                <Prop name="fridge" />
-                <Sprite name="toolbox" w={42} h={34} frames={2} frame={1} />
-                <Sprite name="terminal" w={36} h={48} frames={2} fps={2} />
-                <Prop name="cooker" />
-                <Prop name="worktop" />
-                <Prop name="breakfast" />
-                <Prop name="washer" />
-                <Prop name="bicycle" />
-                <Prop name="bin" />
+                <Station name="toolbox">
+                  <Sprite name="toolbox" w={42} h={34} frames={2} frame={1} />
+                </Station>
+                <Station name="terminal">
+                  <Sprite name="terminal" w={36} h={48} frames={2} fps={2} />
+                </Station>
+                <Station name="blocs" />
+                <Station name="layers" />
+                <Station name="api" />
+                <Station name="signpost" />
+                <Station name="globe" />
                 <Prop name="monstera" />
+                <Station name="bin" />
+                <Sprite name="plant" w={30} h={52} />
               </>
             }
           >
