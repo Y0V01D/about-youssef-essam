@@ -95,11 +95,11 @@ export default function Floor({ id, title, wall, children, props, tall, beside, 
       style={tile(`wall-${wall}`, wall === "slats" || wall === "tiles" ? 32 : 48, wall === "slats" || wall === "tiles" ? 32 : 48)}
     >
       <div className="tile" style={{ ...tile("beam", 48, 20), height: px(20) }} />
-      <div className="relative mx-auto w-full max-w-[1120px] px-5 pb-12 sm:px-8">
-        <div aria-hidden className="absolute inset-y-0 left-[calc(50%-50vw)] hidden w-[calc(50vw-528px)] justify-evenly min-[1360px]:flex">
+      <div className="relative mx-auto w-full max-w-[calc(1120px*var(--z))] px-5 pb-12 sm:px-8">
+        <div aria-hidden className="absolute inset-y-0 left-[calc(50%-50vw)] hidden w-[calc(50vw-528px*var(--z))] justify-evenly min-[1360px]:flex">
           <Hung from={deal} />
         </div>
-        <div aria-hidden className="absolute inset-y-0 left-[calc(50%+536px)] hidden min-[1800px]:block">
+        <div aria-hidden className="absolute inset-y-0 left-[calc(50%+536px*var(--z))] hidden min-[1800px]:block">
           <Hung from={deal + 8} />
         </div>
         <div className="grid justify-center lg:grid-cols-[1fr_auto_1fr]">
@@ -138,8 +138,8 @@ export default function Floor({ id, title, wall, children, props, tall, beside, 
             <div
               ref={saying}
               data-said
-              className="paper pixel-box absolute z-20 scroll-mt-20 w-[min(320px,calc(100%-24px))] px-5 py-3"
-              style={{ left: `clamp(12px, ${said.x - 160}px, max(12px, 100% - 332px))`, bottom: "100%" }}
+              className="paper pixel-box absolute z-20 scroll-mt-20 w-[min(320px*var(--z),100%-24px)] px-5 py-3"
+              style={{ left: `clamp(12px, ${said.x}px - 160px * var(--z), max(12px, 100% - 320px * var(--z) - 12px))`, bottom: "100%" }}
             >
               <p className="font-pixel text-2xl text-cyan">{info.title}</p>
               <p className="leading-snug">{typeof info.text === "function" ? info.text(content) : info.text}</p>

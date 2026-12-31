@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --breakpoint-lg: 62.5rem; /* 1000px, where layout.ts switches to the wide room */
   --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
   --font-pixel: "Pixelify Sans", "Nunito", monospace;
   --font-term: "VT323", ui-monospace, monospace;
@@ -22,6 +23,7 @@
 @layer base {
   :root {
     --s: 2px; /* one art pixel. Whole numbers only. */
+    --z: 1; /* how much text and panels grow on very large screens */
   }
   @media (min-width: 1000px) {
     :root {
@@ -334,6 +336,48 @@
 #root > header > nav > a > .truncate {
   padding-block: 2px;
   text-box: trim-both cap alphabetic;
+}
+
+#home > .relative > .paper > * {
+  zoom: var(--z);
+}
+/* Very large screens: text and panels grow with the room. Art inside them divides by --z, so its pixels stay whole. */
+@media (min-width: 2500px) {
+  :root {
+    --z: 1.25;
+    --art: 4px;
+    --small: 3px;
+  }
+}
+@media (min-width: 3600px) {
+  :root {
+    --z: 1.75;
+    --art: 5px;
+    --small: 4px;
+  }
+}
+@media (min-width: 2500px) {
+  #main section > .relative > .mt-10,
+  #contact > :last-child > .paper,
+  [data-said] > *,
+  dialog {
+    zoom: var(--z);
+    --s: calc(var(--art) / var(--z));
+  }
+  .paper .\[--s\:2px\] {
+    --s: calc(var(--small) / var(--z));
+  }
+  :is(#about, #experience, #projects, #skills) > :is(:first-child, :last-child),
+  :is(#about, #experience, #projects, #skills) > :nth-child(2) > .grid {
+    --s: var(--small);
+  }
+  #main section > .relative h2 {
+    font-size: calc(2.5rem * var(--z));
+  }
+  #root > header ul {
+    font-size: calc(17px * var(--z));
+    gap: calc(28px * var(--z));
+  }
 }
 
 dialog {

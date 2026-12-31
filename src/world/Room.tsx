@@ -181,6 +181,8 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
   const trip = useRef<{ stop: () => void } | null>(null);
   const visible = spots.filter((s) => room.x[s.item] !== undefined);
   const active = hover ?? near;
+  // Text on the wall grows with the room, in quarter steps, once its panel is clearly wider than the text needs.
+  const grow = room.board ? Math.max(1, Math.floor((room.board.w * room.scale) / 160) / 4) : 1;
 
   useEffect(() => {
     trip.current?.stop();
@@ -271,7 +273,7 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
   });
 
   return (
-    <section id="home" aria-label={`${firstName(profile.name)}'s workspace`} className="bg-deep" style={{ "--s": `${room.scale}px` } as CSSProperties}>
+    <section id="home" aria-label={`${firstName(profile.name)}'s workspace`} className="bg-deep" style={{ "--s": `${room.scale}px`, "--z": grow } as CSSProperties}>
       {!room.board && (
         <div className="tile px-5 pb-8 pt-7" style={tile("wall-panel", 48, 48)}>
           <Board onOpen={go} className="mx-auto max-w-[560px] p-6" />
@@ -334,7 +336,7 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
             <span aria-hidden className="absolute left-6 top-0 bg-steel" style={{ width: px(1), height: px(14) }} />
             <span aria-hidden className="absolute right-6 top-0 bg-steel" style={{ width: px(1), height: px(14) }} />
             <p
-              className="pixel-box bg-frame px-4 py-2 text-balance text-center text-[16px] font-bold leading-snug text-snow [--hi:var(--color-steel)] [--lo:var(--color-line)]"
+              className="pixel-box bg-frame px-4 py-2 text-balance text-center text-[calc(16px*var(--z))] font-bold leading-snug text-snow [--hi:var(--color-steel)] [--lo:var(--color-line)]"
               style={{ marginTop: px(14) }}
             >
               Click anything, or walk with <kbd className="whitespace-nowrap font-sans">A D</kbd>, jump with <kbd className="font-sans">Space</kbd> and press{" "}
@@ -383,9 +385,9 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
       </div>
 
       {!room.board && (
-        <ul className="grid grid-cols-2 gap-3 bg-night p-5 min-[560px]:grid-cols-5" aria-label="Things in this room">
+        <ul className="grid grid-cols-2 gap-3 bg-night p-5 min-[480px]:grid-cols-3 md:grid-cols-5" aria-label="Things in this room">
           {places.map(({ id, label, object }) => (
-            <li key={id} className="last:col-span-2 min-[560px]:last:col-span-1">
+            <li key={id} className="last:col-span-2 md:last:col-span-1">
               <button type="button" onClick={() => onOpen(id)} className="pixel-box paper w-full px-3 py-2 text-left leading-tight">
                 <span className="block font-pixel text-xl">{label}</span>
                 <span className="text-[15px] text-mute">{object}</span>

@@ -50,7 +50,7 @@ function Entry({ project }: { project: Project }) {
   const scene = project.art && scenes[project.art];
   const { images, stat } = project;
   return (
-    <article className="paper pixel-box grid lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+    <article className="paper pixel-box grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
       {(images.length > 0 || scene) && (
         <div className="p-3 lg:p-4">
           <div className="relative border-[6px] border-ink">
@@ -73,7 +73,7 @@ function Entry({ project }: { project: Project }) {
           {images.length === 0 && <p className="mt-2 text-[15px] text-mute">Pixel illustration, not an app screenshot.</p>}
         </div>
       )}
-      <div className="p-6 pt-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-8 lg:pl-4">
+      <div className="p-4 pt-2 min-[390px]:p-6 min-[390px]:pt-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-8 lg:pl-4">
         <div className="flex items-center gap-5">
           {project.art && (
             <span className="[--s:2px]">
@@ -119,7 +119,7 @@ function Entry({ project }: { project: Project }) {
 
 export default function Projects() {
   return (
-    <div className="grid gap-10">
+    <div className="grid grid-cols-1 gap-10">
       {useContent().projects.map((p, i) => (
         <Entry key={i} project={p} />
       ))}

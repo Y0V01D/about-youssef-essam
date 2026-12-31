@@ -37,7 +37,7 @@ export default function Panel({
         onClose();
       }}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto h-[min(860px,100dvh)] w-[min(1080px,100vw)] max-w-none max-h-none overflow-visible bg-transparent p-2 text-snow sm:p-5"
+      className="m-auto h-[min(860px,100dvh/var(--z))] w-[min(1080px,100vw)] max-w-none max-h-none overflow-visible bg-transparent p-2 text-snow sm:p-5"
     >
       <motion.div
         initial={{ y: 24, opacity: 0 }}

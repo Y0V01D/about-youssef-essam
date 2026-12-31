@@ -13,7 +13,7 @@ export default function Contact() {
       () => setStatus("Copying was blocked. Select the address instead."),
     );
   return (
-    <div className="paper pixel-box relative mx-auto max-w-[760px] p-7 sm:p-10">
+    <div className="paper pixel-box relative mx-auto max-w-[760px] p-5 [container-type:inline-size] min-[390px]:p-7 sm:p-10">
       <span aria-hidden className="absolute right-6 top-6 hidden border-[3px] border-dashed border-line p-1 [--s:2px] sm:block">
         <Sprite name="picture" w={30} h={24} />
       </span>
@@ -21,7 +21,7 @@ export default function Contact() {
       <p className="mt-4 max-w-[48ch] text-lg">{contact.text}</p>
       <a
         href={`mailto:${profile.email}`}
-        className="mt-6 inline-block border-b-[3px] border-pink text-[clamp(0.95rem,4.5vw,1.85rem)] font-extrabold hover:text-pink"
+        className="mt-6 inline-block border-b-[3px] border-pink text-[clamp(0.7rem,6cqw,1.85rem)] font-extrabold [overflow-wrap:anywhere] hover:text-pink"
       >
         {profile.email}
       </a>

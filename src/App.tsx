@@ -186,7 +186,7 @@ export default function App() {
           <Sprite name={`sun-${time}`} w={19} h={19} className="absolute right-[9%] top-28" />
           <div aria-hidden className="absolute inset-0 hidden lg:block">
             <Prop name="balloon" className="absolute left-[6%] top-[22%]" style={{ animation: "bob 5s steps(4) infinite" }} />
-            <Prop name="balloon" className="absolute right-[13%] top-[38%] [--s:2px]" style={{ animation: "bob 7s steps(4) infinite" }} />
+            <Prop name="balloon" className="absolute right-[13%] top-[38%] min-[2500px]:right-[20%] [--s:2px]" style={{ animation: "bob 7s steps(4) infinite" }} />
             {[
               "left-[3%] top-[12%]",
               "left-[17%] top-[15%]",
@@ -247,7 +247,7 @@ export default function App() {
           className="tile"
           style={{ ...tile("grass", 64, 24), height: px(24), backgroundColor: { day: "#4a9164", dusk: "#1d403d", night: "#12262c" }[time] }}
         />
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 pb-8 pt-4 sm:px-8">
+        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-8 [zoom:var(--z)] gap-y-2 px-5 pb-8 pt-4 sm:px-8">
           <p>
             <span className="font-pixel text-xl">{profile.name}</span>, {profile.title}
           </p>
@@ -280,14 +280,14 @@ export default function App() {
           label={places.find((p) => p.id === open)!.label}
           onClose={close}
           header={
-            <div role="group" aria-label="Sections" className="flex flex-wrap gap-2">
+            <div role="group" aria-label="Sections" className="flex flex-wrap gap-1 sm:gap-2">
               {places.map(({ id, label }) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={id === open}
                   onClick={() => setOpen(id)}
-                  className={`pbtn pixel-box px-3 text-base sm:px-4 ${id === open ? "" : "pbtn-plain"}`}
+                  className={`pbtn pixel-box px-2.5 text-[15px] sm:px-4 sm:text-base ${id === open ? "" : "pbtn-plain"}`}
                 >
                   {label}
                 </button>
@@ -300,7 +300,7 @@ export default function App() {
             tabIndex={0}
             role="region"
             aria-label="Section content"
-            className="min-h-0 flex-1 overflow-y-auto border-[6px] border-ink bg-deep p-4 sm:p-6"
+            className="min-h-0 flex-1 overflow-y-auto border-[6px] border-ink bg-deep p-2 min-[390px]:p-4 sm:p-6"
           >
             {content[open]}
           </div>

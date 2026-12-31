@@ -32,7 +32,7 @@ export default function Navbar({ active, onTerminal }: { active: string; onTermi
 
   return (
     <header className="sticky top-0 z-50 border-b-[3px] border-ink bg-night text-snow shadow-[inset_0_3px_var(--color-pink)]">
-      <nav aria-label="Main" className="mx-auto flex h-[61px] max-w-[1440px] items-center px-5 sm:px-8 justify-between">
+      <nav aria-label="Main" className="mx-auto flex h-[61px] max-w-[calc(1440px*var(--z))] items-center px-5 sm:px-8 justify-between">
         <a href="#home" className="flex min-h-11 min-w-0 items-center gap-3 font-pixel text-2xl [--s:2px]">
           <Sprite name="logo-mark" w={16} h={26} />
           <span className="max-w-[14ch] truncate uppercase">{firstName(profile.name)}</span>
@@ -83,7 +83,7 @@ export default function Navbar({ active, onTerminal }: { active: string; onTermi
             transition={{ duration: 0.2 }}
             className="absolute inset-x-0 top-full h-[calc(100dvh-64px)] overflow-y-auto bg-night lg:hidden"
           >
-            <ul className="px-5 py-5">
+            <ul className="px-5 py-5 [@media(max-height:560px)]:grid [@media(max-height:560px)]:grid-cols-2 [@media(max-height:560px)]:gap-x-8">
               {sections.map(({ id, label }, i) => (
                 <motion.li
                   key={id}
