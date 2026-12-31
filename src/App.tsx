@@ -18,7 +18,7 @@ import Room, { type Target } from "./world/Room";
 import Prop from "./world/Prop";
 import Sprite from "./world/Sprite";
 import Terminal from "./world/Terminal";
-import { cairoTime, TIMES } from "./world/time";
+import { cairoTime, SKY, TIMES } from "./world/time";
 
 const ids = ["home", ...places.map((p) => p.id)];
 const content = { about: <About />, experience: <Experience />, projects: <Projects />, skills: <Skills />, contact: <Contact /> };
@@ -76,7 +76,7 @@ export default function App() {
             ...tile(`garden-${time}`, 320, 110),
             backgroundRepeat: "repeat-x",
             backgroundPosition: `calc(50% + ${px(107)}) bottom`,
-            backgroundColor: { day: "#5aa5e6", dusk: "#40306e", night: "#0f1230" }[time],
+            backgroundColor: SKY[time],
           }}
         >
           <div className="tile" style={{ ...tile("beam", 48, 20), height: px(20) }} />
