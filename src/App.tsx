@@ -160,7 +160,6 @@ export default function App() {
           >
             <Skills />
           </Floor>
-        </div>
 
         <section
           id="contact"
@@ -177,7 +176,7 @@ export default function App() {
           <Sprite name={`sun-${time}`} w={19} h={19} className="absolute right-[9%] top-28" />
           <div aria-hidden className="absolute inset-0 hidden lg:block">
             <Prop name="balloon" className="absolute left-[6%] top-[22%]" style={{ animation: "bob 5s steps(4) infinite" }} />
-            <Prop name="balloon" className="absolute right-[6%] top-[38%] [--s:2px]" style={{ animation: "bob 7s steps(4) infinite" }} />
+            <Prop name="balloon" className="absolute right-[13%] top-[38%] [--s:2px]" style={{ animation: "bob 7s steps(4) infinite" }} />
             {[
               "left-[3%] top-[12%]",
               "left-[17%] top-[15%]",
@@ -210,11 +209,14 @@ export default function App() {
               </div>
               <div className="flex items-end gap-6">
                 <Sprite name="mailbox" w={32} h={50} frames={2} frame={1} />
-                <Sprite name="hero-wave" w={24} h={42} frames={2} fps={3} />
+                {/* Where there is a ladder, he shows here only once he has climbed down it. */}
+                <div data-hero="garden" className={hero === "garden" ? "" : "min-[1330px]:invisible"}>
+                  <Sprite name="hero-wave" w={24} h={42} frames={2} fps={3} />
+                </div>
                 <Sprite name="cat-awake" w={34} h={18} frames={2} fps={1} />
               </div>
               <div
-                className="hidden flex-wrap-reverse content-start items-start justify-around self-end overflow-hidden lg:flex"
+                className="hidden flex-wrap-reverse content-start items-start justify-around self-end overflow-hidden lg:flex min-[1330px]:mr-[max(66px,calc((100vw-1120px)/4+15px))]"
                 style={{ height: px(92), columnGap: px(6) }}
               >
                 <Prop name="lamppost" />
@@ -227,6 +229,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        </div>
       </main>
 
       <footer className="bg-night text-snow">
