@@ -55,7 +55,7 @@ export default function App() {
         />
 
         <div className="relative">
-          <Climber shown={hero === "ladder"} />
+          <Climber shown={hero === "ladder"} paused={open !== null} />
           <Floor
             id="projects"
             title="Projects"
