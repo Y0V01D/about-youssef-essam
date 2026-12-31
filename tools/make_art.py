@@ -1174,7 +1174,7 @@ def sign():
                     if lit.getpixel((x, y))[3] == 0 and BAYER[(y & 3) * 4 + (x & 3)] < 4 and any(0 <= x + i < w + 16 and 0 <= y + j < h + 16 and lit.getpixel((x + i, y + j))[3] for i in range(-3, 4) for j in range(-3, 4)):
                         a.r(x, y, 1, 1, BL1)
         else:
-            a.im = a.im.crop((8, 8, 8 + w, 8 + h))
+            a.im = a.im.crop((8, 7, 8 + w, 7 + h))  # one empty row above and one below, so it centres in the top bar
         a.save(name)
 
 
