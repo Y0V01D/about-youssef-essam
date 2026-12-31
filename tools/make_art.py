@@ -434,12 +434,13 @@ def mailbox(hover):
 
 
 def door(hover):
-    a = Art(42, 112)
-    a.box(0, 0, 42, 112, CREAM2, CREAM, STEEL3).r(3, 3, 36, 109, INK)
-    a.box(4, 4, 34, 108, BR3, TAN, BR2).grain(6, 6, 30, 104, "#7a4a3a", 26, 3, 8)
-    a.box(9, 10, 24, 34, "#7a4a3a", BR2, TAN).box(9, 86, 24, 20, "#7a4a3a", BR2, TAN)
-    a.r(20, 24, 2, 2, YEL).r(32, 80, 3, 2, YEL).r(33, 82, 2, 5, SAND)
-    a.put(letterbox(hover), 6, 52)
+    a = Art(54, 112)
+    a.box(0, 0, 54, 112, CREAM2, CREAM, STEEL3).r(3, 3, 48, 109, INK)
+    a.box(4, 4, 46, 108, BR3, TAN, BR2).grain(6, 6, 42, 104, "#7a4a3a", 34, 3, 8)
+    for x in (9, 29):
+        a.box(x, 10, 16, 34, "#7a4a3a", BR2, TAN).box(x, 86, 16, 20, "#7a4a3a", BR2, TAN)
+    a.r(26, 24, 2, 2, YEL).r(44, 79, 3, 2, YEL).r(45, 81, 2, 5, SAND)
+    a.put(letterbox(hover), 12, 52)
     return a
 
 

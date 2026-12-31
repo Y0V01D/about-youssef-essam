@@ -33,7 +33,7 @@ const drawing: Record<Item, (on: boolean) => ReactNode> = {
     </>
   ),
   workspace: (on) => <Sprite name="workspace" w={54} h={112} frames={2} frame={+on} />,
-  mailbox: (on) => <Sprite name="door" w={42} h={112} frames={2} frame={+on} />,
+  mailbox: (on) => <Sprite name="door" w={54} h={112} frames={2} frame={+on} />,
 };
 
 function Backdrop({ room, time, onTime }: { room: Layout; time: Time; onTime: () => void }) {
@@ -83,7 +83,7 @@ function Backdrop({ room, time, onTime }: { room: Layout; time: Time; onTime: ()
         <Sprite name="pendant" w={38} h={40} className="absolute top-0" style={{ left: px(shelf + 47 + room.gap / 2 - 19) }} />
       )}
       {room.board && room.base >= 205 && (
-        <Sprite name="clock" w={18} h={18} className="absolute" style={{ left: px(room.x.mailbox! + 12), top: px(room.base - 140) }} />
+        <Sprite name="clock" w={18} h={18} className="absolute" style={{ left: px(room.x.mailbox! + 18), top: px(room.base - 140) }} />
       )}
       {room.board && room.board.logo && (
         <span role="img" aria-label="Youssef Essam logo" className="absolute" style={{ left: px(room.board.x + room.board.w / 2 - 56), top: px(6) }}>
@@ -330,7 +330,7 @@ export default function Room({ onOpen, paused, away, time, onTime }: Props) {
         })}
 
         {room.board && room.x.workspace !== undefined && (
-          <div className="absolute" style={{ left: px(room.x.workspace + 2), top: 0, width: px(94 + room.gap) }}>
+          <div className="absolute" style={{ left: px(room.x.workspace + 2), top: 0, width: px(106 + room.gap) }}>
             <span aria-hidden className="absolute left-6 top-0 bg-steel" style={{ width: px(1), height: px(14) }} />
             <span aria-hidden className="absolute right-6 top-0 bg-steel" style={{ width: px(1), height: px(14) }} />
             <p

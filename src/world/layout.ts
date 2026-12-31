@@ -7,7 +7,7 @@ export const SIZE: Record<Item, [w: number, h: number]> = {
   bookshelf: [48, 118],
   computer: [84, 84],
   workspace: [54, 112],
-  mailbox: [42, 112],
+  mailbox: [54, 112],
 };
 
 const NAV = 64;
@@ -41,9 +41,9 @@ export function arrange(vw: number, vh: number) {
   // Extra height goes partly to the floor, so the furniture sits near the middle of tall screens.
   const base = h - 20 - Math.round((h - 215) * 0.45);
   const boardW = Math.max(165, Math.ceil(500 / scale));
-  const spare = w - 16 - boardW - width(WALL);
+  const spare = w - 10 - boardW - width(WALL);
   const gap = Math.min(22, spare / 4);
-  const left = Math.round(8 + (spare - gap * 4) / 2);
+  const left = Math.round(5 + (spare - gap * 4) / 2);
   place(WALL, left + boardW + gap, gap);
   x.terminal = left + 8;
   x.toolbox = left + boardW - 50;
