@@ -1162,6 +1162,11 @@ def sign():
                 v = im.getpixel((x, y))
                 if v > 92:
                     a.r(x + 8, y + 8, 1, 1, CREAM if v > 178 else BL3 if v > 125 else BL2)
+        # At this size the mark and the name land above the middle of the phone. Lower both to its centre.
+        for x, y, bw, bh in ((14, 15, 15, 20), (37, 13, 70, 26)) if name == "logo-sign" else ((11, 12, 10, 13),):
+            part = a.im.crop((x, y, x + bw, y + bh))
+            a.im.paste((0, 0, 0, 0), (x, y, x + bw, y + bh))
+            a.put(part, x, y + 2)
         if name == "logo-sign":
             lit = a.im.copy()
             for y in range(h + 16):
