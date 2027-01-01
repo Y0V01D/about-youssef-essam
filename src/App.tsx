@@ -177,12 +177,13 @@ export default function App() {
           label={places.find((p) => p.id === open)!.label}
           onClose={close}
           header={
-            <div role="group" aria-label="Sections" className="flex flex-wrap gap-1 sm:gap-2">
+            <div role="group" aria-label="Sections" className="section-tabs flex flex-wrap gap-1 sm:gap-2">
               {places.map(({ id, label }) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={id === open}
+                  data-autofocus={id === open || undefined}
                   onClick={() => setOpen(id)}
                   className={`pbtn pixel-box px-2.5 text-[15px] sm:px-4 sm:text-base ${id === open ? "" : "pbtn-plain"}`}
                 >
@@ -197,7 +198,7 @@ export default function App() {
             tabIndex={0}
             role="region"
             aria-label="Section content"
-            className="min-h-0 flex-1 overflow-y-auto border-[6px] border-ink bg-deep p-2 min-[390px]:p-4 sm:p-6"
+            className="min-h-0 flex-1 overflow-y-auto border-[3px] border-ink bg-deep p-3 sm:border-[6px] sm:p-6"
           >
             {content[open]}
           </div>

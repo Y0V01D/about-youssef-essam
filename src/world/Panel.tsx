@@ -28,6 +28,10 @@ export default function Panel({
       opener?.focus({ preventScroll: true });
     };
   }, []);
+  // On phones the section buttons are one row that scrolls sideways. Keep the open one in sight.
+  useEffect(() => {
+    ref.current!.querySelector("[aria-pressed=true]")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [label]);
   return (
     <dialog
       ref={ref}
@@ -45,7 +49,7 @@ export default function Panel({
         transition={{ duration: 0.18 }}
         className={`pixel-box flex h-full flex-col bg-frame p-2 [--hi:var(--color-steel)] [--lo:var(--color-line)] sm:p-3 ${className}`}
       >
-        <div className="flex items-start justify-between gap-3 pb-3 pl-1">
+        <div className="flex items-start justify-between gap-3 pb-3 sm:pl-1">
           {header}
           <button type="button" aria-label="Close" onClick={onClose} className="pbtn pixel-box shrink-0 px-3 text-2xl">
             <HiXMark aria-hidden />

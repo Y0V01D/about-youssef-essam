@@ -438,6 +438,42 @@ dialog {
     background: #05030fd9;
   }
 }
+/* Phones, also on their side: smaller text, gaps and buttons in the popups. Body text stays 16px and buttons 44px tall. */
+@media (max-width: 639px), (max-height: 500px) {
+  dialog {
+    --spacing: 0.2rem;
+    --text-lg: 1rem;
+    --text-xl: 1.0625rem;
+    --text-2xl: 1.1875rem;
+    --text-4xl: 1.625rem;
+    --text-5xl: 2rem;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  dialog .pbtn {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  .section-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Room for the button outlines, which scrolling would cut off. */
+    margin: -3px;
+    padding: 3px 3px 8px;
+    & > button {
+      flex: none;
+      outline-offset: -3px;
+    }
+  }
+}
+/* A window over the page instead of a full screen. */
+@media (max-width: 639px) {
+  dialog {
+    width: calc(100vw - 16px);
+    height: min(600px, 80dvh);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
